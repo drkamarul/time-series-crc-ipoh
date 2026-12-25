@@ -1,0 +1,91 @@
+---
+title: "Help"
+subtitle: "Common errors, useful keys and the words we use"
+---
+
+## When you see an error
+
+Errors are normal, and you can't break anything. Check three things first: the spelling, the brackets, and whether you ran the boxes above.
+
+| Message | What to do |
+|---|---|
+| `could not find function "read_csv"` | The packages are not open. Run the box with the `library()` lines. |
+| `there is no package called ...` | The package is not installed. Run `check-setup.R` from the [set-up page](setup.qmd#step-4-install-the-packages-and-check). |
+| `'data/ed_visits_monthly.csv' does not exist` | The wrong folder is open. Choose **File > Open Folder** and pick the folder of that session, not the one above it. |
+| `object 'train' not found` (or another name) | An earlier box was skipped. Run the boxes again from the top, in order. |
+| `unexpected symbol` or `unexpected end of input` | A comma, bracket or quotation mark is missing. Compare your code with the hands-on page. |
+| The Console shows `+` and waits | R thinks the line is not finished. Click in the Console and press **Esc**. |
+| The plot does not appear | Look below the box, or in the **Plots** panel on the right. |
+
+## Keys to remember
+
+| To do this | Windows | Mac |
+|---|---|---|
+| Run a grey code box | **Ctrl + Shift + Enter** | **Cmd + Shift + Enter** |
+| Make a web page from your file | **Ctrl + Shift + K** | **Cmd + Shift + K** |
+| Move through the slides | Arrow keys | Arrow keys |
+| Show the slides on the full screen | **F** (press **Esc** to leave) | **F** (press **Esc** to leave) |
+
+## The Positron window
+
+| Part | Where | What it is for |
+|---|---|---|
+| **Explorer** | Left | Your files |
+| **Editor** | Middle, top | The file you are working on |
+| **Console** | Middle, bottom | R answers here |
+| **Variables** | Right, top | What R remembers now |
+| **Plots** | Right, bottom | Your graphs |
+
+## Words you will meet
+
+Time series
+: Measurements taken at equal steps in time, such as every day, week or month.
+
+Trend
+: The slow rise or fall over a long time.
+
+Season
+: A pattern that repeats at the same time each year (or each week).
+
+Decomposition
+: Splitting a series into its trend, its season and what is left over.
+
+Autocorrelation
+: How much a series looks like its own past. The **ACF plot** shows it as bars.
+
+Lag
+: How many steps apart two values are. For monthly data, lag 12 means the same month last year.
+
+Tsibble
+: A table in R that knows which column is time.
+
+Forecast
+: A best guess about the future, together with a range.
+
+Prediction interval
+: The range that should hold the real value, for example 95 times out of 100, if the model is right.
+
+Benchmark
+: A very simple forecast, such as "the same as last year". A better method has to beat it.
+
+Exponential smoothing (ETS)
+: A forecast made from a weighted average of the past, in which recent months count more.
+
+Stationary
+: Steady: no trend and no season. ARIMA works on a series like this.
+
+ARIMA
+: A forecast that uses the memory of a series: its past values (AR), its past surprises (MA), and the change between steps (I).
+
+Residuals
+: The leftovers, or what the model could not explain. Good leftovers look like random noise.
+
+Confounder
+: Something linked to both the outcome and the predictor, which can mislead us.
+
+GAM
+: Generalised additive model, a regression in which a straight line may become a smooth curve.
+
+## A free book to keep reading
+
+Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. <https://otexts.com/fpp3/>. It uses the same R packages as this workshop.

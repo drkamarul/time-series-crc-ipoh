@@ -1,0 +1,306 @@
+---
+title: "ARIMA: hands-on"
+subtitle: "Forecast emergency visits with a second method in 60 minutes"
+author: "Prof. Dr. Kamarul Imran Musa"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    grid:
+      body-width: 900px
+    fig-width: 8
+    fig-height: 4
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+## What you will do
+
+By the end of this hour you can:
+
+1. Make a series **steady** by looking at the change from last year.
+2. Let R choose an **ARIMA** model, and read its name.
+3. Check the **leftovers** to see whether the model missed something.
+4. Compare ARIMA with exponential smoothing, and report a forecast **with its interval**.
+
+| Minutes | Step |
+|---------|------|
+| 0 to 5 | [Get ready](#get-ready) |
+| 5 to 15 | [Step 1: look at the data](#step-1-look-at-the-data) |
+| 15 to 25 | [Step 2: make the series steady](#step-2-make-the-series-steady) |
+| 25 to 35 | [Step 3: let R choose a model](#step-3-let-r-choose-a-model) |
+| 35 to 42 | [Step 4: check the leftovers](#step-4-check-the-leftovers) |
+| 42 to 48 | [Step 5: compare with other methods](#step-5-compare-with-other-methods) |
+| 48 to 55 | [Step 6: forecast 2025](#step-6-forecast-2025) |
+| 55 to 60 | [Check yourself](#check-yourself) |
+
+**All the code is complete.** You don't have to write any. Open `hands-on.html` in your web browser and read the steps there. Run the same grey boxes in Positron, and check that your results match.
+
+::: {.callout-note title="The story continues"}
+The director of Hospital A liked your forecast from the last session, and asks: *"Would another method give the same answer?"* We use the same **simulated** data. No real patients are involved.
+:::
+
+## Get ready
+
+1. In Positron, choose **File > Open Folder** and select the folder **07-ARMA-ARIMA**. Open this exact folder, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Check that the **top right** of the window shows R and a version number.
+
+**To run a grey box**, click inside it and press {{< kbd Ctrl-Shift-Enter >}} (on a Mac, {{< kbd Cmd-Shift-Enter >}}).
+
+```{r}
+library(tidyverse)   # reading, sorting and plotting data
+library(fpp3)        # time series and forecasting
+library(gtsummary)   # neat summary tables
+```
+
+## Step 1: look at the data
+
+**Why?** Never model a series you have not looked at.
+
+```{r}
+hospital_a <- read_csv("data/ed_visits_monthly.csv") |>
+  mutate(month = yearmonth(month)) |>
+  as_tsibble(index = month, key = hospital) |>
+  filter(hospital == "Hospital A")
+
+hospital_a
+```
+
+Compare the last three years in one table.
+
+```{r}
+hospital_a |>
+  as_tibble() |>
+  mutate(year = year(month)) |>
+  filter(year >= 2022) |>
+  select(year, visits) |>
+  tbl_summary(by = year, type = visits ~ "continuous",
+              label = visits ~ "ED visits per month")
+```
+
+**How to read it:** each column is one year with 12 months. The first number is the middle month (median), and the brackets hold the middle half of the months. The level rises a little each year.
+
+```{r}
+#| label: fig-look
+#| fig-cap: "Monthly ED visits at Hospital A (simulated)"
+#| fig-alt: "Line chart of monthly ED visits at Hospital A with a slow rise, a yearly wave and a drop in 2020"
+hospital_a |>
+  autoplot(visits) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**What you should see:** a slow rise, a yearly wave, and the drop in April to June 2020. The series is **not steady** yet.
+
+## Step 2: make the series steady
+
+**Why?** ARIMA works on a series without a trend or a season. We get one by asking a different question: *how much did visits change from the same month last year?*
+
+`difference(visits, 12)` does this. It takes away the value from 12 months earlier.
+
+```{r}
+#| label: fig-change
+#| fig-cap: "Change in ED visits from the same month last year"
+#| fig-alt: "Line chart of the yearly change in visits, moving around a level a little above zero, with a drop in 2020 and a jump in 2021"
+hospital_a |>
+  autoplot(difference(visits, 12)) +
+  labs(x = "Month", y = "Change in visits from last year")
+```
+
+**What you should see:** the rise and the yearly wave are gone. The line moves around a level a little above zero, because visits grow each year. The big jump in 2021 is only the comparison with the very quiet months of 2020.
+
+R may warn you about 12 missing rows. That is correct, because 2015 has no "last year" in the data.
+
+::: {.callout-tip title="Optional: the clues that experts look at" collapse="true"}
+The two small plots show how alike the months are when they are 1, 2, 3 ... months apart. Bars outside the dashed lines are more than chance. Look at 1 and 12.
+
+```{r}
+#| label: fig-clues
+#| fig-cap: "ACF and PACF of the yearly change"
+#| fig-alt: "Time plot of the yearly change with ACF and PACF bars below. Bars at 1 and 12 months are outside the dashed lines."
+#| fig-height: 5
+hospital_a |>
+  gg_tsdisplay(difference(visits, 12),
+               plot_type = "partial", lag_max = 24)
+```
+:::
+
+## Step 3: let R choose a model
+
+**Why?** There are many possible ARIMA models. R tries them and keeps the best balance between a good fit and a simple model.
+
+First hide 2024, as before, so that we can test the model honestly.
+
+```{r}
+train <- hospital_a |>
+  filter(year(month) <= 2023)
+```
+
+Now fit the model. It can take a few seconds.
+
+```{r}
+arima_model <- train |>
+  model(arima = ARIMA(visits))
+
+arima_model
+```
+
+You don't need to do the differencing yourself. `ARIMA()` does it for you.
+
+**How to read the name** `ARIMA(1,0,0)(2,1,0)[12] w/ drift`:
+
+| Part | Meaning |
+|------|---------|
+| **(1,0,0)** | Recent months: uses **1** past value, no differencing, no past surprises |
+| **(2,1,0)** | Season: uses the values **2** years back, with **1** change from last year |
+| **[12]** | The pattern repeats every 12 months |
+| **w/ drift** | With steady growth |
+
+**In plain words:** start from the same month last year, add the usual growth, and adjust if last month was unusual.
+
+## Step 4: check the leftovers
+
+**Why?** If the model did its job, what is left over should be random noise.
+
+```{r}
+#| label: fig-leftovers
+#| fig-cap: "Leftovers (residuals) of the ARIMA model"
+#| fig-alt: "Three plots of the model residuals: over time, their ACF bars, and a histogram"
+#| fig-height: 5
+arima_model |>
+  gg_tsresiduals()
+```
+
+**How to read it:**
+
+- **Top:** the leftovers should move around zero with no pattern. The large values are from 2020 and 2021, which no model could have expected.
+- **Bottom left:** nearly all bars should be between the dashed lines.
+- **Bottom right:** most leftovers should be close to zero.
+
+A test gives one number for the bars.
+
+```{r}
+leftover_test <- arima_model |>
+  augment() |>
+  features(.innov, ljung_box, lag = 24)
+
+leftover_test
+```
+
+**How to read it:** look at `lb_pvalue`. Here it is `r round(leftover_test$lb_pvalue, 2)`. For this test a **large** p-value is good news. Above 0.05 means we found no pattern in the leftovers.
+
+## Step 5: compare with other methods
+
+**Why?** A model is only useful if it beats something simple.
+
+```{r}
+scores <- train |>
+  model(
+    same_as_last_year = SNAIVE(visits),
+    smoothing = ETS(visits),
+    arima = ARIMA(visits)
+  ) |>
+  forecast(h = 12) |>
+  accuracy(hospital_a) |>
+  select(.model, MAE, MAPE) |>
+  arrange(MAE)
+
+scores
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+s <- function(m) round(scores$MAE[scores$.model == m])
+```
+
+**How to read it:** MAE is the typical miss in visits per month, and smaller is better. ARIMA misses by about `r s("arima")` and exponential smoothing by about `r s("smoothing")`. Both beat "same as last year" (`r s("same_as_last_year")`).
+
+::: {.callout-note title="So is exponential smoothing always better?"}
+No. This is one hospital and one test year. In another series ARIMA may win. The habit to keep is to **try both and test them**.
+:::
+
+## Step 6: forecast 2025
+
+**Why?** Now we use all the data to answer the director.
+
+```{r}
+#| label: fig-final
+#| fig-cap: "ARIMA forecast for 2025 with 80% and 95% prediction intervals"
+#| fig-alt: "ARIMA forecast line for 2025 that repeats the yearly pattern, with shaded bands"
+next_year <- hospital_a |>
+  model(arima = ARIMA(visits)) |>
+  forecast(h = 12)
+
+next_year |>
+  autoplot(filter(hospital_a, year(month) >= 2021)) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+```{r}
+forecast_table <- next_year |>
+  hilo(level = 95) |>
+  unpack_hilo(`95%`) |>
+  as_tibble() |>
+  select(month, forecast = .mean,
+         low = `95%_lower`, high = `95%_upper`) |>
+  mutate(across(c(forecast, low, high), round))
+
+forecast_table
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+f <- function(i, v) format(round(forecast_table[[v]][i], -1), big.mark = ",")
+ets_jan <- hospital_a |> model(ETS(visits)) |> forecast(h = 1) |> pull(.mean)
+```
+
+**What you could tell the director:**
+
+> "ARIMA expects about `r f(1, "forecast")` visits in January, and very likely between `r f(1, "low")` and `r f(1, "high")`. Exponential smoothing said about `r format(round(ets_jan, -1), big.mark = ",")`. The two methods are close, and each is inside the other's range."
+
+When two different methods agree, you can plan with more confidence. When they disagree, tell people so.
+
+## Check yourself
+
+Can you say "yes" to each one?
+
+- [ ] I can explain why we looked at the change from last year.
+- [ ] I can read the name of an ARIMA model.
+- [ ] I can say what good leftovers look like.
+- [ ] I can explain why a famous method is not always the best one.
+- [ ] I can read the forecast and its interval aloud in plain words.
+
+**To make your own report**, press {{< kbd Ctrl-Shift-K >}} (Mac: {{< kbd Cmd-Shift-K >}}).
+
+## Common errors
+
+| Message | What it means | What to do |
+|---------|---------------|------------|
+| `could not find function "read_csv"` | The packages are not open | Run the first grey box again |
+| `'data/ed_visits_monthly.csv' does not exist` | The wrong folder is open | **File > Open Folder**, choose `07-ARMA-ARIMA` |
+| `object 'train' not found` | An earlier box was skipped | Run the boxes again from the top, in order |
+| `there is no package called 'urca'` | A helper package is missing | Run `check-setup.R` from the installation guide |
+
+## Key messages
+
+- Make the series steady first. R does this inside `ARIMA()`.
+- The name is a list of ingredients: AR, I, MA, then the same again for the season.
+- Always check the leftovers.
+- Try ARIMA **and** exponential smoothing, and test both.
+
+## Sources and references
+
+1. Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. Chapter 9. <https://otexts.com/fpp3/arima.html>
+2. Hyndman RJ, Khandakar Y. Automatic time series forecasting: the forecast package for R. *Journal of Statistical Software*. 2008;27(3):1–22. <https://www.jstatsoft.org/article/view/v027i03>
+3. Schaffer AL, Dobbins TA, Pearson SA. Interrupted time series analysis using autoregressive integrated moving average (ARIMA) models. *BMC Medical Research Methodology*. 2021;21:58. <https://doi.org/10.1186/s12874-021-01235-8>
+
+**Data:** `data/ed_visits_monthly.csv`, simulated for teaching. Hospitals A and B, January 2015 to December 2024.

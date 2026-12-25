@@ -1,0 +1,58 @@
+/*-- scss:defaults --*/
+$primary: #1f6fc9;
+$link-color: #1a62b5;
+$body-color: #2f3437;
+$font-size-root: 17px;
+$navbar-light-active-color: #1a62b5;
+
+/*-- scss:rules --*/
+:root { --blue-dark: #174f91; --blue-soft: #e9f2fc; --orange: #b84700; --rule: #d5dbe0; }
+
+.navbar { border-bottom: 3px solid $primary; }
+.navbar-logo { max-height: 34px; }
+.navbar-title { font-weight: 600; }
+h1.title { font-weight: 600; font-size: 2.1rem; }
+h2 { color: #1a62b5; font-size: 1.55rem; }
+
+/* Home: opening panel */
+.opening { background: var(--blue-dark); color: #fff; padding: 2.4rem 1.6rem; margin: 0 0 2rem; }
+.opening .inside { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 2.4rem; align-items: center; }
+.opening .picture { margin: 0; }
+.opening h1 { color: #fff; font-size: 2.5rem; line-height: 1.1; margin: 0 0 .8rem; font-weight: 600; }
+.opening p { font-size: 1.12rem; }
+.opening .picture img { width: 100%; height: auto; display: block; background: #fff; padding: 8px; }
+.opening figcaption { font-size: .88rem; margin-top: .5rem; color: #dce8f6; }
+.opening .btn-light { color: var(--blue-dark); }
+.wide { max-width: 1180px; margin: 0 auto; padding: 0 1.6rem; }
+
+/* Buttons that are links */
+.actions { margin: 1.2rem 0 1.6rem; }
+.actions > p, .opening .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 0; }
+.actions .btn { padding: .65rem 1.1rem; text-decoration: none; }
+
+/* Facts, steps and session lists */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem 2rem; margin: 0 0 2.4rem; }
+.facts strong { display: block; color: #1a62b5; font-size: 1.12rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; margin: 1.2rem 0 2.6rem; }
+.steps > * { background: var(--blue-soft); padding: 1.2rem 1.3rem .4rem; }
+.steps h3 { margin: 0 0 .5rem; font-size: 1.15rem; border: 0; }
+.slot { background: var(--blue-soft); padding: .8rem 1.2rem; margin-bottom: 1.4rem; }
+.slot p { margin: 0; }
+
+table.table { border-color: var(--rule); }
+.times td:first-child { white-space: nowrap; font-weight: 600; }
+.folder code { overflow-wrap: anywhere; }
+li code, p code { overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .opening .inside { grid-template-columns: 1fr; gap: 1.4rem; }
+}
+@media (max-width: 600px) {
+  .opening { padding: 1.6rem 1rem; }
+  .opening h1 { font-size: 2rem; }
+  .wide { padding: 0 1rem; }
+  .navbar-logo { display: none; }
+  .navbar-title { font-size: 1.1rem; }
+  .actions .btn { flex: 1 1 100%; }
+  .table { font-size: .93rem; }
+}

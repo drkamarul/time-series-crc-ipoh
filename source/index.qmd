@@ -1,0 +1,89 @@
+---
+pagetitle: "Basic Time Series Analysis Workshop, Ipoh 2027"
+page-layout: custom
+toc: false
+---
+
+```{=html}
+<section class="opening">
+<div class="inside">
+<div class="words">
+<h1>Basic Time Series Analysis Workshop</h1>
+<p>Two days of reading, plotting and forecasting health data that are collected over time. You don't need any experience with R or with time series.</p>
+<div class="actions">
+<a class="btn btn-light" href="setup.html">Set up your laptop</a>
+<a class="btn btn-outline-light" href="programme.html">See the programme</a>
+</div>
+</div>
+<figure class="picture">
+<picture>
+<source media="(max-width: 600px)" srcset="images/ed-visits-phone.svg">
+<img src="images/ed-visits.svg" width="880" height="430" alt="Line chart of emergency visits each month at Hospital A from 2015 to 2024. Visits rise slowly, repeat a yearly wave and drop sharply in April to June 2020. A forecast for 2025 continues the wave, with a shaded range around it.">
+</picture>
+<figcaption>Emergency visits each month at Hospital A, with the forecast for 2025 that you will make on day 2. Simulated data.</figcaption>
+</figure>
+</div>
+</section>
+```
+
+:::::: {.wide}
+
+:::: {.facts}
+::: {.item}
+**When**
+Monday 11 and Tuesday 12 January 2027. Registration opens at 8:00 AM on both days.
+:::
+::: {.item}
+**Where**
+Clinical Research Centre (CRC), Hospital Raja Permaisuri Bainun, Ipoh
+:::
+::: {.item}
+**Speaker**
+Prof. Dr. Kamarul Imran Musa, School of Medical Sciences, Universiti Sains Malaysia
+:::
+::::
+
+## Three things to do before you come
+
+:::: {.steps}
+::: {.item}
+### 1. Set up your laptop
+
+Install R, Positron and the packages by **Friday 8 January**. Allow about one hour. [Follow the steps](setup.qmd).
+:::
+::: {.item}
+### 2. Get the workshop files
+
+One download holds the data and code for all the sessions. [Download the files](downloads.qmd).
+:::
+::: {.item}
+### 3. Pack your bag
+
+Bring your laptop, its charger, and your Posit Cloud email and password. Please **don't bring any patient data**.
+:::
+::::
+
+## What you will learn
+
+By the end of the two days you can:
+
+1. Explain in plain words what a time series is, and name its **trend**, **season** and **unusual months**.
+2. Open **Positron**, run R code that is already written, and read what it gives you.
+3. Plot a series and take it apart.
+4. Forecast with **exponential smoothing** and **ARIMA**, test the forecast, and report it **with its range**.
+5. Follow a **time series regression**, and say its result in one careful sentence.
+
+## The six sessions
+
+| | Session | What you do |
+|---|---|---|
+| **Day 1** | [1. Introduction to time series and forecasting](sessions/1-introduction.qmd) | Listen and discuss |
+| | [2. R, Positron, tidyverse and fpp3](sessions/2-r-and-positron.qmd) | Lecture, then 60 minutes hands-on |
+| | [3. Graphics and decomposition](sessions/3-graphics-and-decomposition.qmd) | Lecture, then 60 minutes hands-on |
+| **Day 2** | [4. Exponential smoothing](sessions/4-exponential-smoothing.qmd) | Lecture, then 60 minutes hands-on |
+| | [5. ARMA and ARIMA](sessions/5-arima.qmd) | Lecture, then 60 minutes hands-on |
+| | [6. Time series regression](sessions/6-regression.qmd) | Lecture with a live demo |
+
+All the code is complete, so you never start from an empty page. You run it, read the result and learn what it means.
+
+::::::

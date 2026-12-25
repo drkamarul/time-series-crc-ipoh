@@ -1,0 +1,127 @@
+---
+title: "Set up your laptop"
+subtitle: "Please finish these steps by Friday 8 January 2027"
+toc-title: "Steps"
+---
+
+Allow about one hour with a good internet connection, because Positron alone is about 500 MB on Windows and 850 MB on a Mac. You do not need any experience with R.
+
+By the end you will have R, Positron and the packages installed, and a check script that says **ALL GOOD**.
+
+::: {.callout-note title="What are these?"}
+**R** is the free program that does the statistics. **Positron** is the free window you type in. **Packages** are add-ons that give R new tools, like apps on a phone.
+:::
+
+## Step 1: Install R
+
+::: {.panel-tabset}
+
+### Windows
+
+1. Go to <https://cran.r-project.org/bin/windows/base/>.
+2. Click the large **Download R** link at the top.
+3. Open the downloaded file and keep clicking **Next**. The default choices are fine.
+
+### Mac
+
+1. Click the Apple menu, then **About This Mac**. Note whether it says **Apple M** (any number) or **Intel**.
+2. Go to <https://cran.r-project.org/bin/macosx/>.
+3. Download the newest `.pkg` file for your type of Mac (**arm64** for Apple M, **x86_64** for Intel) and open it.
+
+:::
+
+If you already have R, check that it is version **4.3 or newer**.
+
+## Step 2: Install Positron
+
+Go to <https://positron.posit.co/download> and accept the licence if asked.
+
+::: {.panel-tabset}
+
+### Windows
+
+You need Windows 10 or newer.
+
+1. Download the **x64 user install** file. It is meant for one user, so it is the one to try on a laptop where you are not the administrator. (A few laptops have an ARM processor and need the ARM64 file instead.)
+2. Open the file and keep clicking **Next**.
+3. If Positron does not start, install the latest **Microsoft Visual C++ Redistributable** from the link on the same download page, then try again.
+
+### Mac
+
+1. Download the file for your chip (**Apple Silicon** or **Intel**).
+2. Open it and drag **Positron** into **Applications**.
+
+:::
+
+Quarto, which we use for the hands-on files, is already inside Positron. You do not install it separately.
+
+## Step 3: Get the workshop files
+
+::: {.actions}
+[Download the workshop files (ZIP, 6 MB)](downloads/ipoh-time-series.zip){.btn .btn-primary download="ipoh-time-series.zip"}
+:::
+
+::: {.panel-tabset}
+
+### Windows
+
+1. Open your **Downloads** folder and find **ipoh-time-series**.
+2. Right-click it, choose **Extract All**, then **Extract**. Don't skip this step, because R can't use files that are still inside a ZIP file.
+3. Inside, you will find a folder called `time-series`. Move it into **Documents**.
+
+### Mac
+
+1. Open your **Downloads** folder. If you see **ipoh-time-series.zip**, double-click it.
+2. You will get a folder called `time-series`. Move it into **Documents**.
+
+:::
+
+Now open the folder in Positron.
+
+1. Open Positron. Choose **File > Open Folder** and pick `time-series`. If it asks whether you trust the folder, say yes.
+2. Look at the **top right** of the window. If it does not show R and a version number, click there, choose **New Console Session**, and pick R.
+
+## Step 4: Install the packages and check
+
+1. In the list of files on the left, click **check-setup.R** to open it.
+2. Click **Source R File** at the top right of the script.
+3. Wait. The first run can take 10 minutes or more, and a lot of text will scroll past. That is normal.
+4. If R asks to use a **personal library**, answer **yes**.
+
+You are finished when the last lines look like this:
+
+```{.default}
+[ OK ]      R is version 4.3 or newer
+[ OK ]      tidyverse loads
+[ OK ]      fpp3 loads
+[ OK ]      gtsummary loads
+[ OK ]      rmarkdown is installed (needed for Quarto files)
+[ OK ]      A small table can be made
+[ OK ]      A small forecast can be made
+----------------------
+ALL GOOD. You are ready for the workshop.
+```
+
+## If something goes wrong
+
+| What you see | What to try |
+|---|---|
+| Positron does not show R at the top right | Close Positron completely and open it again. If R is still missing, repeat Step 1. |
+| `cannot open URL` or a download error | Try another internet connection. Hospital networks may block downloads. |
+| `[ PROBLEM ]` next to an item | Run the script once more. If it stays, send a photo of the screen to the organiser. |
+| You are not allowed to install programs | Ask your IT unit, or use the backup below. |
+
+## Backup: Posit Cloud (no installation)
+
+Posit Cloud runs R in your web browser. Create an account now, even if your laptop works, so it is ready if you need it.
+
+1. Go to <https://posit.cloud>, click **Sign Up** and choose the **Free** plan.
+2. Click **New Project**, then **New RStudio Project**. Click the name at the top and call it `time-series`.
+3. In the **Files** pane (bottom right), click **Upload** and choose `ipoh-time-series.zip`. The files unpack by themselves.
+4. Open the folder `time-series`, click **check-setup.R**, then click **Source**. Wait for **ALL GOOD**.
+
+The window looks a little different because it is RStudio, not Positron, but the R code is exactly the same. The free plan has a monthly limit on hours, so close the browser tab when you finish.
+
+::: {.callout-important title="Bring on the day"}
+Your laptop, its charger, and your Posit Cloud email and password. Please do **not** bring any patient data. We use simulated data only.
+:::

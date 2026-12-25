@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The finished website is already in site/, so Netlify only serves that folder.
+[build]
+  publish = "site"
+  command = ""

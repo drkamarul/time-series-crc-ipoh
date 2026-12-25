@@ -1,0 +1,66 @@
+---
+title: "Downloads"
+subtitle: "Everything you need for the hands-on work"
+---
+
+## All the workshop files
+
+One ZIP file holds the set-up script and a folder for each session with its code and data.
+
+::: {.actions}
+[Download everything (ZIP, 6 MB)](downloads/ipoh-time-series.zip){.btn .btn-primary download="ipoh-time-series.zip"}
+:::
+
+**Unzip it before you use it.** On Windows, right-click the file and choose **Extract All**. The [set-up page](setup.qmd#step-3-get-the-workshop-files) shows each step.
+
+## One session at a time
+
+Each ZIP file holds one folder. The folder numbers are not the same as the session numbers, so go by the name.
+
+::: {.folder}
+| Session | Folder to open in Positron | Download |
+|---|---|---|
+| 2. R and Positron | `02-Introduction-to-R-Positron-tidyverse` | [ZIP](downloads/02-Introduction-to-R-Positron-tidyverse.zip){download="02-Introduction-to-R-Positron-tidyverse.zip"} |
+| 3. Graphics and decomposition | `04-Time-Series-Graphics` | [ZIP](downloads/04-Time-Series-Graphics.zip){download="04-Time-Series-Graphics.zip"} |
+| 4. Exponential smoothing | `06-Exponential-Smoothing` | [ZIP](downloads/06-Exponential-Smoothing.zip){download="06-Exponential-Smoothing.zip"} |
+| 5. ARMA and ARIMA | `07-ARMA-ARIMA` | [ZIP](downloads/07-ARMA-ARIMA.zip){download="07-ARMA-ARIMA.zip"} |
+| 6. Regression (live demo) | `08-time-series-regression` | [ZIP](downloads/08-time-series-regression.zip){download="08-time-series-regression.zip"} |
+
+: {tbl-colwidths="[34,50,16]"}
+:::
+
+Session 1 has slides only.
+
+## Set-up script
+
+[check-setup.R](downloads/check-setup.R){download="check-setup.R"} installs the packages and tells you whether your laptop is ready. It is also inside the ZIP file above.
+
+## The data
+
+Both files are **simulated** for teaching. No real patients or measurements are involved.
+
+### Monthly emergency visits
+
+[ed_visits_monthly.csv](downloads/ed_visits_monthly.csv){download="ed_visits_monthly.csv"} is used in sessions 2 to 5. It has 240 rows: two hospitals, every month from January 2015 to December 2024. The drop in April to June 2020 was built into the data.
+
+| Column | Meaning |
+|---|---|
+| `month` | The month, such as `2015-01` |
+| `hospital` | Hospital A or Hospital B |
+| `visits` | Emergency department visits in that month |
+| `population` | Number of people the hospital serves |
+
+### Daily respiratory visits
+
+[respiratory_daily.csv](downloads/respiratory_daily.csv){download="respiratory_daily.csv"} is used in session 6. It has 731 rows, one for each day of 2023 and 2024.
+
+| Column | Meaning |
+|---|---|
+| `date` | The day |
+| `visits` | Respiratory visits to one emergency department |
+| `pm25` | PM2.5, the very fine dust in haze (µg/m³) |
+| `temperature` | Temperature (°C) |
+
+## The same files on Google Drive
+
+The slides, hands-on files and data are also in the [workshop folder on Google Drive](https://drive.google.com/drive/folders/1Aqz1JWhLWWbc6D4P61VNSF9MrcM0NB74?usp=sharing).

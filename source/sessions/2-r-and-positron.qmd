@@ -1,0 +1,52 @@
+---
+title: "2. R, Positron, tidyverse and fpp3"
+subtitle: "Your first hour with R. No experience needed"
+---
+
+::: {.slot}
+**Monday 11 January, 11:00 AM to 1:00 PM.** Lecture, 12 slides, then 60 minutes hands-on.
+:::
+
+::: {.actions}
+[Open the slides](../materials/02-Introduction-to-R-Positron-tidyverse/slides.html){.btn .btn-primary target="_blank"}
+[Open the hands-on steps](../materials/02-Introduction-to-R-Positron-tidyverse/hands-on.html){.btn .btn-primary target="_blank"}
+[Download this session's folder (ZIP)](../downloads/02-Introduction-to-R-Positron-tidyverse.zip){.btn .btn-outline-primary download="02-Introduction-to-R-Positron-tidyverse.zip"}
+:::
+
+The slides are about 6 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone.
+
+## By the end of this session you can
+
+1. Say what **R**, **Positron** and a **package** are
+2. Find your way around the **Positron window** and run code
+3. Read a file, sort it and summarise it with **tidyverse**
+4. Make a table with **gtsummary** and a first time plot with **fpp3**
+
+## The hands-on hour
+
+1. In Positron, choose **File > Open Folder** and pick `02-Introduction-to-R-Positron-tidyverse`. It is inside the `time-series` folder. Open this exact folder, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Open the hands-on steps in your web browser with the button above, and keep them beside Positron.
+4. Click inside each grey box and press **Ctrl + Shift + Enter** (Mac: **Cmd + Shift + Enter**). Check that your result matches the page.
+
+The code is complete, so you don't have to write any. If something goes wrong, look at the [help page](../help.qmd).
+
+## Key messages
+
+- `<-` stores something under a name. `|>` means "and then".
+- `filter()` keeps rows, `mutate()` makes columns, `summarise()` gives one answer.
+- `as_tsibble()` tells R which column is time. We use it in every session.
+- Errors are normal. Check the spelling, the brackets and the boxes above.
+
+## Read more
+
+- Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. OTexts; 2021. Section 2.1. <https://otexts.com/fpp3/tsibbles.html>
+- Wickham H, Averick M, Bryan J, et al. Welcome to the tidyverse. *Journal of Open Source Software*. 2019;4(43):1686. <https://doi.org/10.21105/joss.01686>
+- Posit. *Positron documentation*. <https://positron.posit.co>
+
+The last slide has the full list of references.
+
+::: {.actions}
+[Session 1: Introduction to time series and forecasting](1-introduction.qmd){.btn .btn-outline-secondary}
+[Next, session 3: Graphics and decomposition](3-graphics-and-decomposition.qmd){.btn .btn-outline-secondary}
+:::

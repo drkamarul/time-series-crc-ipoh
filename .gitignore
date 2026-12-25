@@ -1,0 +1,5 @@
+.quarto/
+source/_site/
+source/downloads/
+.netlify/
+.DS_Store

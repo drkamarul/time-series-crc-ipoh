@@ -1,0 +1,394 @@
+[
+  {
+    "objectID": "sessions/6-regression.html",
+    "href": "sessions/6-regression.html",
+    "title": "6. Time series regression",
+    "section": "",
+    "text": "Tuesday 12 January, 2:00 to 4:00 PM. Lecture with a live demo, 31 slides.\nThe slides are about 9 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/6-regression.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/6-regression.html#by-the-end-of-this-session-you-can",
+    "title": "6. Time series regression",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nSay when we need regression instead of exponential smoothing or ARIMA\nRead a regression result for a time series in plain words\nSpot four traps: shared trend, delay, confounding and leftover memory\nSay what a GAM adds when the relationship is not a straight line"
+  },
+  {
+    "objectID": "sessions/6-regression.html#repeat-the-demo-at-home",
+    "href": "sessions/6-regression.html#repeat-the-demo-at-home",
+    "title": "6. Time series regression",
+    "section": "Repeat the demo at home",
+    "text": "Repeat the demo at home\nThe speaker runs the demo in class, so you can watch and ask questions. To run it yourself later:\n\nThe demo needs two more packages. Paste this into the Positron Console once:\ninstall.packages(c(\"broom.helpers\", \"mgcv\"))\nChoose File &gt; Open Folder and pick 08-time-series-regression.\nClick demo.qmd, then run the grey boxes from the top."
+  },
+  {
+    "objectID": "sessions/6-regression.html#key-messages",
+    "href": "sessions/6-regression.html#key-messages",
+    "title": "6. Time series regression",
+    "section": "Key messages",
+    "text": "Key messages\n\nPut trend and season in first, then look at the predictor.\nThink about delay and confounders, and check the leftovers.\nIf the plot bends, think GAM.\nFinish with one plain sentence and an interval."
+  },
+  {
+    "objectID": "sessions/6-regression.html#read-more",
+    "href": "sessions/6-regression.html#read-more",
+    "title": "6. Time series regression",
+    "section": "Read more",
+    "text": "Read more\n\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts; 2021. Chapters 7 and 10. https://otexts.com/fpp3/regression.html\nBhaskaran K, Gasparrini A, Hajat S, et al. Time series regression studies in environmental epidemiology. Int J Epidemiol. 2013;42:1187–95. https://doi.org/10.1093/ije/dyt092\n\nThe last slide has the full list of references.\n\nSession 5: ARMA and ARIMA"
+  },
+  {
+    "objectID": "sessions/4-exponential-smoothing.html",
+    "href": "sessions/4-exponential-smoothing.html",
+    "title": "4. Exponential smoothing",
+    "section": "",
+    "text": "Tuesday 12 January, 8:30 to 10:30 AM. Lecture, 12 slides, then 60 minutes hands-on.\nThe slides are about 7 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/4-exponential-smoothing.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/4-exponential-smoothing.html#by-the-end-of-this-session-you-can",
+    "title": "4. Exponential smoothing",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nExplain exponential smoothing in one sentence\nSay what level, trend and season add to a forecast\nJudge a forecast against a simple benchmark\nRead a prediction interval and say what it means for planning"
+  },
+  {
+    "objectID": "sessions/4-exponential-smoothing.html#the-hands-on-hour",
+    "href": "sessions/4-exponential-smoothing.html#the-hands-on-hour",
+    "title": "4. Exponential smoothing",
+    "section": "The hands-on hour",
+    "text": "The hands-on hour\nIt is the end of December 2024. The director of Hospital A asks: How many patients should we expect each month next year?\n\nIn Positron, choose File &gt; Open Folder and pick 06-Exponential-Smoothing. It is inside the time-series folder. Open this exact folder, or R will not find the data.\nIn the list of files on the left, click hands-on.qmd.\nOpen the hands-on steps in your web browser with the button above, and keep them beside Positron.\nClick inside each grey box and press Ctrl + Shift + Enter (Mac: Cmd + Shift + Enter). Check that your result matches the page.\n\nThe code is complete, so you don’t have to write any. If something goes wrong, look at the help page."
+  },
+  {
+    "objectID": "sessions/4-exponential-smoothing.html#key-messages",
+    "href": "sessions/4-exponential-smoothing.html#key-messages",
+    "title": "4. Exponential smoothing",
+    "section": "Key messages",
+    "text": "Key messages\n\nPlot first, then add only the parts you see: level, trend, season.\nTest on data the model has not seen, and compare with a simple benchmark.\nReport the interval, not only the best guess.\nThe method carries the past forward. It does not know why visits change."
+  },
+  {
+    "objectID": "sessions/4-exponential-smoothing.html#read-more",
+    "href": "sessions/4-exponential-smoothing.html#read-more",
+    "title": "4. Exponential smoothing",
+    "section": "Read more",
+    "text": "Read more\n\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts; 2021. Chapter 8. https://otexts.com/fpp3/exponential-smoothing.html\nChampion R, Kinsman LD, Lee GA, et al. Forecasting emergency department presentations. Australian Health Review. 2007;31(1):83–90. https://doi.org/10.1071/ah070083\n\nThe last slide has the full list of references.\n\nSession 3: Graphics and decomposition Next, session 5: ARMA and ARIMA"
+  },
+  {
+    "objectID": "sessions/2-r-and-positron.html",
+    "href": "sessions/2-r-and-positron.html",
+    "title": "2. R, Positron, tidyverse and fpp3",
+    "section": "",
+    "text": "Monday 11 January, 11:00 AM to 1:00 PM. Lecture, 12 slides, then 60 minutes hands-on.\nThe slides are about 6 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/2-r-and-positron.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/2-r-and-positron.html#by-the-end-of-this-session-you-can",
+    "title": "2. R, Positron, tidyverse and fpp3",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nSay what R, Positron and a package are\nFind your way around the Positron window and run code\nRead a file, sort it and summarise it with tidyverse\nMake a table with gtsummary and a first time plot with fpp3"
+  },
+  {
+    "objectID": "sessions/2-r-and-positron.html#the-hands-on-hour",
+    "href": "sessions/2-r-and-positron.html#the-hands-on-hour",
+    "title": "2. R, Positron, tidyverse and fpp3",
+    "section": "The hands-on hour",
+    "text": "The hands-on hour\n\nIn Positron, choose File &gt; Open Folder and pick 02-Introduction-to-R-Positron-tidyverse. It is inside the time-series folder. Open this exact folder, or R will not find the data.\nIn the list of files on the left, click hands-on.qmd.\nOpen the hands-on steps in your web browser with the button above, and keep them beside Positron.\nClick inside each grey box and press Ctrl + Shift + Enter (Mac: Cmd + Shift + Enter). Check that your result matches the page.\n\nThe code is complete, so you don’t have to write any. If something goes wrong, look at the help page."
+  },
+  {
+    "objectID": "sessions/2-r-and-positron.html#key-messages",
+    "href": "sessions/2-r-and-positron.html#key-messages",
+    "title": "2. R, Positron, tidyverse and fpp3",
+    "section": "Key messages",
+    "text": "Key messages\n\n&lt;- stores something under a name. |&gt; means “and then”.\nfilter() keeps rows, mutate() makes columns, summarise() gives one answer.\nas_tsibble() tells R which column is time. We use it in every session.\nErrors are normal. Check the spelling, the brackets and the boxes above."
+  },
+  {
+    "objectID": "sessions/2-r-and-positron.html#read-more",
+    "href": "sessions/2-r-and-positron.html#read-more",
+    "title": "2. R, Positron, tidyverse and fpp3",
+    "section": "Read more",
+    "text": "Read more\n\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts; 2021. Section 2.1. https://otexts.com/fpp3/tsibbles.html\nWickham H, Averick M, Bryan J, et al. Welcome to the tidyverse. Journal of Open Source Software. 2019;4(43):1686. https://doi.org/10.21105/joss.01686\nPosit. Positron documentation. https://positron.posit.co\n\nThe last slide has the full list of references.\n\nSession 1: Introduction to time series and forecasting Next, session 3: Graphics and decomposition"
+  },
+  {
+    "objectID": "help.html",
+    "href": "help.html",
+    "title": "Help",
+    "section": "",
+    "text": "Errors are normal, and you can’t break anything. Check three things first: the spelling, the brackets, and whether you ran the boxes above.\n\n\n\nMessage\nWhat to do\n\n\n\n\ncould not find function \"read_csv\"\nThe packages are not open. Run the box with the library() lines.\n\n\nthere is no package called ...\nThe package is not installed. Run check-setup.R from the set-up page.\n\n\n'data/ed_visits_monthly.csv' does not exist\nThe wrong folder is open. Choose File &gt; Open Folder and pick the folder of that session, not the one above it.\n\n\nobject 'train' not found (or another name)\nAn earlier box was skipped. Run the boxes again from the top, in order.\n\n\nunexpected symbol or unexpected end of input\nA comma, bracket or quotation mark is missing. Compare your code with the hands-on page.\n\n\nThe Console shows + and waits\nR thinks the line is not finished. Click in the Console and press Esc.\n\n\nThe plot does not appear\nLook below the box, or in the Plots panel on the right."
+  },
+  {
+    "objectID": "help.html#when-you-see-an-error",
+    "href": "help.html#when-you-see-an-error",
+    "title": "Help",
+    "section": "",
+    "text": "Errors are normal, and you can’t break anything. Check three things first: the spelling, the brackets, and whether you ran the boxes above.\n\n\n\nMessage\nWhat to do\n\n\n\n\ncould not find function \"read_csv\"\nThe packages are not open. Run the box with the library() lines.\n\n\nthere is no package called ...\nThe package is not installed. Run check-setup.R from the set-up page.\n\n\n'data/ed_visits_monthly.csv' does not exist\nThe wrong folder is open. Choose File &gt; Open Folder and pick the folder of that session, not the one above it.\n\n\nobject 'train' not found (or another name)\nAn earlier box was skipped. Run the boxes again from the top, in order.\n\n\nunexpected symbol or unexpected end of input\nA comma, bracket or quotation mark is missing. Compare your code with the hands-on page.\n\n\nThe Console shows + and waits\nR thinks the line is not finished. Click in the Console and press Esc.\n\n\nThe plot does not appear\nLook below the box, or in the Plots panel on the right."
+  },
+  {
+    "objectID": "help.html#keys-to-remember",
+    "href": "help.html#keys-to-remember",
+    "title": "Help",
+    "section": "Keys to remember",
+    "text": "Keys to remember\n\n\n\n\n\n\n\n\nTo do this\nWindows\nMac\n\n\n\n\nRun a grey code box\nCtrl + Shift + Enter\nCmd + Shift + Enter\n\n\nMake a web page from your file\nCtrl + Shift + K\nCmd + Shift + K\n\n\nMove through the slides\nArrow keys\nArrow keys\n\n\nShow the slides on the full screen\nF (press Esc to leave)\nF (press Esc to leave)"
+  },
+  {
+    "objectID": "help.html#the-positron-window",
+    "href": "help.html#the-positron-window",
+    "title": "Help",
+    "section": "The Positron window",
+    "text": "The Positron window\n\n\n\nPart\nWhere\nWhat it is for\n\n\n\n\nExplorer\nLeft\nYour files\n\n\nEditor\nMiddle, top\nThe file you are working on\n\n\nConsole\nMiddle, bottom\nR answers here\n\n\nVariables\nRight, top\nWhat R remembers now\n\n\nPlots\nRight, bottom\nYour graphs"
+  },
+  {
+    "objectID": "help.html#words-you-will-meet",
+    "href": "help.html#words-you-will-meet",
+    "title": "Help",
+    "section": "Words you will meet",
+    "text": "Words you will meet\n\nTime series\n\nMeasurements taken at equal steps in time, such as every day, week or month.\n\nTrend\n\nThe slow rise or fall over a long time.\n\nSeason\n\nA pattern that repeats at the same time each year (or each week).\n\nDecomposition\n\nSplitting a series into its trend, its season and what is left over.\n\nAutocorrelation\n\nHow much a series looks like its own past. The ACF plot shows it as bars.\n\nLag\n\nHow many steps apart two values are. For monthly data, lag 12 means the same month last year.\n\nTsibble\n\nA table in R that knows which column is time.\n\nForecast\n\nA best guess about the future, together with a range.\n\nPrediction interval\n\nThe range that should hold the real value, for example 95 times out of 100, if the model is right.\n\nBenchmark\n\nA very simple forecast, such as “the same as last year”. A better method has to beat it.\n\nExponential smoothing (ETS)\n\nA forecast made from a weighted average of the past, in which recent months count more.\n\nStationary\n\nSteady: no trend and no season. ARIMA works on a series like this.\n\nARIMA\n\nA forecast that uses the memory of a series: its past values (AR), its past surprises (MA), and the change between steps (I).\n\nResiduals\n\nThe leftovers, or what the model could not explain. Good leftovers look like random noise.\n\nConfounder\n\nSomething linked to both the outcome and the predictor, which can mislead us.\n\nGAM\n\nGeneralised additive model, a regression in which a straight line may become a smooth curve."
+  },
+  {
+    "objectID": "help.html#a-free-book-to-keep-reading",
+    "href": "help.html#a-free-book-to-keep-reading",
+    "title": "Help",
+    "section": "A free book to keep reading",
+    "text": "A free book to keep reading\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. Melbourne: OTexts; 2021. https://otexts.com/fpp3/. It uses the same R packages as this workshop."
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "Set up your laptop",
+    "section": "",
+    "text": "Allow about one hour with a good internet connection, because Positron alone is about 500 MB on Windows and 850 MB on a Mac. You do not need any experience with R.\nBy the end you will have R, Positron and the packages installed, and a check script that says ALL GOOD."
+  },
+  {
+    "objectID": "setup.html#step-1-install-r",
+    "href": "setup.html#step-1-install-r",
+    "title": "Set up your laptop",
+    "section": "Step 1: Install R",
+    "text": "Step 1: Install R\n\nWindowsMac\n\n\n\nGo to https://cran.r-project.org/bin/windows/base/.\nClick the large Download R link at the top.\nOpen the downloaded file and keep clicking Next. The default choices are fine.\n\n\n\n\nClick the Apple menu, then About This Mac. Note whether it says Apple M (any number) or Intel.\nGo to https://cran.r-project.org/bin/macosx/.\nDownload the newest .pkg file for your type of Mac (arm64 for Apple M, x86_64 for Intel) and open it.\n\n\n\n\nIf you already have R, check that it is version 4.3 or newer."
+  },
+  {
+    "objectID": "setup.html#step-2-install-positron",
+    "href": "setup.html#step-2-install-positron",
+    "title": "Set up your laptop",
+    "section": "Step 2: Install Positron",
+    "text": "Step 2: Install Positron\nGo to https://positron.posit.co/download and accept the licence if asked.\n\nWindowsMac\n\n\nYou need Windows 10 or newer.\n\nDownload the x64 user install file. It is meant for one user, so it is the one to try on a laptop where you are not the administrator. (A few laptops have an ARM processor and need the ARM64 file instead.)\nOpen the file and keep clicking Next.\nIf Positron does not start, install the latest Microsoft Visual C++ Redistributable from the link on the same download page, then try again.\n\n\n\n\nDownload the file for your chip (Apple Silicon or Intel).\nOpen it and drag Positron into Applications.\n\n\n\n\nQuarto, which we use for the hands-on files, is already inside Positron. You do not install it separately."
+  },
+  {
+    "objectID": "setup.html#step-3-get-the-workshop-files",
+    "href": "setup.html#step-3-get-the-workshop-files",
+    "title": "Set up your laptop",
+    "section": "Step 3: Get the workshop files",
+    "text": "Step 3: Get the workshop files\n\nDownload the workshop files (ZIP, 6 MB)\n\n\nWindowsMac\n\n\n\nOpen your Downloads folder and find ipoh-time-series.\nRight-click it, choose Extract All, then Extract. Don’t skip this step, because R can’t use files that are still inside a ZIP file.\nInside, you will find a folder called time-series. Move it into Documents.\n\n\n\n\nOpen your Downloads folder. If you see ipoh-time-series.zip, double-click it.\nYou will get a folder called time-series. Move it into Documents.\n\n\n\n\nNow open the folder in Positron.\n\nOpen Positron. Choose File &gt; Open Folder and pick time-series. If it asks whether you trust the folder, say yes.\nLook at the top right of the window. If it does not show R and a version number, click there, choose New Console Session, and pick R."
+  },
+  {
+    "objectID": "setup.html#step-4-install-the-packages-and-check",
+    "href": "setup.html#step-4-install-the-packages-and-check",
+    "title": "Set up your laptop",
+    "section": "Step 4: Install the packages and check",
+    "text": "Step 4: Install the packages and check\n\nIn the list of files on the left, click check-setup.R to open it.\nClick Source R File at the top right of the script.\nWait. The first run can take 10 minutes or more, and a lot of text will scroll past. That is normal.\nIf R asks to use a personal library, answer yes.\n\nYou are finished when the last lines look like this:\n[ OK ]      R is version 4.3 or newer\n[ OK ]      tidyverse loads\n[ OK ]      fpp3 loads\n[ OK ]      gtsummary loads\n[ OK ]      rmarkdown is installed (needed for Quarto files)\n[ OK ]      A small table can be made\n[ OK ]      A small forecast can be made\n----------------------\nALL GOOD. You are ready for the workshop."
+  },
+  {
+    "objectID": "setup.html#if-something-goes-wrong",
+    "href": "setup.html#if-something-goes-wrong",
+    "title": "Set up your laptop",
+    "section": "If something goes wrong",
+    "text": "If something goes wrong\n\n\n\n\n\n\n\nWhat you see\nWhat to try\n\n\n\n\nPositron does not show R at the top right\nClose Positron completely and open it again. If R is still missing, repeat Step 1.\n\n\ncannot open URL or a download error\nTry another internet connection. Hospital networks may block downloads.\n\n\n[ PROBLEM ] next to an item\nRun the script once more. If it stays, send a photo of the screen to the organiser.\n\n\nYou are not allowed to install programs\nAsk your IT unit, or use the backup below."
+  },
+  {
+    "objectID": "setup.html#backup-posit-cloud-no-installation",
+    "href": "setup.html#backup-posit-cloud-no-installation",
+    "title": "Set up your laptop",
+    "section": "Backup: Posit Cloud (no installation)",
+    "text": "Backup: Posit Cloud (no installation)\nPosit Cloud runs R in your web browser. Create an account now, even if your laptop works, so it is ready if you need it.\n\nGo to https://posit.cloud, click Sign Up and choose the Free plan.\nClick New Project, then New RStudio Project. Click the name at the top and call it time-series.\nIn the Files pane (bottom right), click Upload and choose ipoh-time-series.zip. The files unpack by themselves.\nOpen the folder time-series, click check-setup.R, then click Source. Wait for ALL GOOD.\n\nThe window looks a little different because it is RStudio, not Positron, but the R code is exactly the same. The free plan has a monthly limit on hours, so close the browser tab when you finish.\n\n\n\n\n\n\nImportantBring on the day\n\n\n\nYour laptop, its charger, and your Posit Cloud email and password. Please do not bring any patient data. We use simulated data only."
+  },
+  {
+    "objectID": "index.html#three-things-to-do-before-you-come",
+    "href": "index.html#three-things-to-do-before-you-come",
+    "title": "Time Series Workshop, Ipoh",
+    "section": "Three things to do before you come",
+    "text": "Three things to do before you come\n\n\n1. Set up your laptop\nInstall R, Positron and the packages by Friday 8 January. Allow about one hour. Follow the steps.\n\n\n2. Get the workshop files\nOne download holds the data and code for all the sessions. Download the files.\n\n\n3. Pack your bag\nBring your laptop, its charger, and your Posit Cloud email and password. Please don’t bring any patient data."
+  },
+  {
+    "objectID": "index.html#what-you-will-learn",
+    "href": "index.html#what-you-will-learn",
+    "title": "Time Series Workshop, Ipoh",
+    "section": "What you will learn",
+    "text": "What you will learn\nBy the end of the two days you can:\n\nExplain in plain words what a time series is, and name its trend, season and unusual months.\nOpen Positron, run R code that is already written, and read what it gives you.\nPlot a series and take it apart.\nForecast with exponential smoothing and ARIMA, test the forecast, and report it with its range.\nFollow a time series regression, and say its result in one careful sentence."
+  },
+  {
+    "objectID": "index.html#the-six-sessions",
+    "href": "index.html#the-six-sessions",
+    "title": "Time Series Workshop, Ipoh",
+    "section": "The six sessions",
+    "text": "The six sessions\n\n\n\n\nSession\nWhat you do\n\n\n\n\nDay 1\n1. Introduction to time series and forecasting\nListen and discuss\n\n\n\n2. R, Positron, tidyverse and fpp3\nLecture, then 60 minutes hands-on\n\n\n\n3. Graphics and decomposition\nLecture, then 60 minutes hands-on\n\n\nDay 2\n4. Exponential smoothing\nLecture, then 60 minutes hands-on\n\n\n\n5. ARMA and ARIMA\nLecture, then 60 minutes hands-on\n\n\n\n6. Time series regression\nLecture with a live demo\n\n\n\nAll the code is complete, so you never start from an empty page. You run it, read the result and learn what it means."
+  },
+  {
+    "objectID": "programme.html",
+    "href": "programme.html",
+    "title": "Programme",
+    "section": "",
+    "text": "Time\nWhat happens\n\n\n\n\n8:00 – 8:30 AM\nRegistration and welcome\n\n\n8:30 – 10:30 AM\nSession 1. Introduction to time series and forecasting\n\n\n10:30 – 11:00 AM\nBreak\n\n\n11:00 AM – 1:00 PM\nSession 2. R, Positron, tidyverse and fpp3\n\n\n1:00 – 2:00 PM\nLunch\n\n\n2:00 – 4:00 PM\nSession 3. Graphics and decomposition"
+  },
+  {
+    "objectID": "programme.html#day-1-monday-11-january-2027",
+    "href": "programme.html#day-1-monday-11-january-2027",
+    "title": "Programme",
+    "section": "",
+    "text": "Time\nWhat happens\n\n\n\n\n8:00 – 8:30 AM\nRegistration and welcome\n\n\n8:30 – 10:30 AM\nSession 1. Introduction to time series and forecasting\n\n\n10:30 – 11:00 AM\nBreak\n\n\n11:00 AM – 1:00 PM\nSession 2. R, Positron, tidyverse and fpp3\n\n\n1:00 – 2:00 PM\nLunch\n\n\n2:00 – 4:00 PM\nSession 3. Graphics and decomposition"
+  },
+  {
+    "objectID": "programme.html#day-2-tuesday-12-january-2027",
+    "href": "programme.html#day-2-tuesday-12-january-2027",
+    "title": "Programme",
+    "section": "Day 2: Tuesday 12 January 2027",
+    "text": "Day 2: Tuesday 12 January 2027\n\n\n\n\n\n\n\n\nTime\nWhat happens\n\n\n\n\n8:00 – 8:30 AM\nRegistration and welcome\n\n\n8:30 – 10:30 AM\nSession 4. Exponential smoothing\n\n\n10:30 – 11:00 AM\nBreak\n\n\n11:00 AM – 1:00 PM\nSession 5. ARMA and ARIMA\n\n\n1:00 – 2:00 PM\nLunch\n\n\n2:00 – 4:00 PM\nSession 6. Time series regression\n\n\n4:00 – 4:30 PM\nQuestions and answers"
+  },
+  {
+    "objectID": "programme.html#how-a-session-runs",
+    "href": "programme.html#how-a-session-runs",
+    "title": "Programme",
+    "section": "How a session runs",
+    "text": "How a session runs\nSessions 2 to 5 follow the same plan: a short lecture of 35 to 40 minutes, then 60 minutes of hands-on work in Positron, with the rest of the time for setting up and questions.\nSession 1 is a lecture with discussion. Session 6 is a lecture in which the speaker runs the code live. You get that code too, so you can repeat it at home."
+  },
+  {
+    "objectID": "downloads.html",
+    "href": "downloads.html",
+    "title": "Downloads",
+    "section": "",
+    "text": "One ZIP file holds the set-up script and a folder for each session with its code and data.\n\nDownload everything (ZIP, 6 MB)\n\nUnzip it before you use it. On Windows, right-click the file and choose Extract All. The set-up page shows each step."
+  },
+  {
+    "objectID": "downloads.html#all-the-workshop-files",
+    "href": "downloads.html#all-the-workshop-files",
+    "title": "Downloads",
+    "section": "",
+    "text": "One ZIP file holds the set-up script and a folder for each session with its code and data.\n\nDownload everything (ZIP, 6 MB)\n\nUnzip it before you use it. On Windows, right-click the file and choose Extract All. The set-up page shows each step."
+  },
+  {
+    "objectID": "downloads.html#one-session-at-a-time",
+    "href": "downloads.html#one-session-at-a-time",
+    "title": "Downloads",
+    "section": "One session at a time",
+    "text": "One session at a time\nEach ZIP file holds one folder. The folder numbers are not the same as the session numbers, so go by the name.\n\n\n\n\n\n\n\n\n\nSession\nFolder to open in Positron\nDownload\n\n\n\n\n2. R and Positron\n02-Introduction-to-R-Positron-tidyverse\nZIP\n\n\n3. Graphics and decomposition\n04-Time-Series-Graphics\nZIP\n\n\n4. Exponential smoothing\n06-Exponential-Smoothing\nZIP\n\n\n5. ARMA and ARIMA\n07-ARMA-ARIMA\nZIP\n\n\n6. Regression (live demo)\n08-time-series-regression\nZIP\n\n\n\n\nSession 1 has slides only."
+  },
+  {
+    "objectID": "downloads.html#set-up-script",
+    "href": "downloads.html#set-up-script",
+    "title": "Downloads",
+    "section": "Set-up script",
+    "text": "Set-up script\ncheck-setup.R installs the packages and tells you whether your laptop is ready. It is also inside the ZIP file above."
+  },
+  {
+    "objectID": "downloads.html#the-data",
+    "href": "downloads.html#the-data",
+    "title": "Downloads",
+    "section": "The data",
+    "text": "The data\nBoth files are simulated for teaching. No real patients or measurements are involved.\n\nMonthly emergency visits\ned_visits_monthly.csv is used in sessions 2 to 5. It has 240 rows: two hospitals, every month from January 2015 to December 2024. The drop in April to June 2020 was built into the data.\n\n\n\nColumn\nMeaning\n\n\n\n\nmonth\nThe month, such as 2015-01\n\n\nhospital\nHospital A or Hospital B\n\n\nvisits\nEmergency department visits in that month\n\n\npopulation\nNumber of people the hospital serves\n\n\n\n\n\nDaily respiratory visits\nrespiratory_daily.csv is used in session 6. It has 731 rows, one for each day of 2023 and 2024.\n\n\n\nColumn\nMeaning\n\n\n\n\ndate\nThe day\n\n\nvisits\nRespiratory visits to one emergency department\n\n\npm25\nPM2.5, the very fine dust in haze (µg/m³)\n\n\ntemperature\nTemperature (°C)"
+  },
+  {
+    "objectID": "downloads.html#the-same-files-on-google-drive",
+    "href": "downloads.html#the-same-files-on-google-drive",
+    "title": "Downloads",
+    "section": "The same files on Google Drive",
+    "text": "The same files on Google Drive\nThe slides, hands-on files and data are also in the workshop folder on Google Drive."
+  },
+  {
+    "objectID": "sessions/1-introduction.html",
+    "href": "sessions/1-introduction.html",
+    "title": "1. Introduction to time series and forecasting",
+    "section": "",
+    "text": "Monday 11 January, 8:30 to 10:30 AM. Lecture with discussion, 39 slides.\nThe slides are about 9 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/1-introduction.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/1-introduction.html#by-the-end-of-this-session-you-can",
+    "title": "1. Introduction to time series and forecasting",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nSay what a time series is, and why it needs its own methods\nName its parts: trend, season, cycle and noise\nExplain in plain words what exponential smoothing, ARIMA and regression do\nRead a forecast with its range, and ask good questions about it"
+  },
+  {
+    "objectID": "sessions/1-introduction.html#think-about-your-own-forecast",
+    "href": "sessions/1-introduction.html#think-about-your-own-forecast",
+    "title": "1. Introduction to time series and forecasting",
+    "section": "Think about your own forecast",
+    "text": "Think about your own forecast\nTry to answer these for one health problem in your own work:\n\nOutcome: what exactly will you forecast?\nUser and decision: who will use it, and for what?\nHorizon: how far ahead?\nData: where do they come from, how often, and are there gaps?\nDrivers: what else might help, such as rainfall or temperature?\nBenchmark: which simple forecast must it beat?"
+  },
+  {
+    "objectID": "sessions/1-introduction.html#key-messages",
+    "href": "sessions/1-introduction.html#key-messages",
+    "title": "1. Introduction to time series and forecasting",
+    "section": "Key messages",
+    "text": "Key messages\n\nTime series data remember their past. Look at them and take them apart before you model them.\nIgnoring that memory makes us too confident, so we use time series methods.\nA forecast is a best guess plus its uncertainty.\nJudge a forecast against a simple benchmark, and explain it clearly before it is urgent."
+  },
+  {
+    "objectID": "sessions/1-introduction.html#read-more",
+    "href": "sessions/1-introduction.html#read-more",
+    "title": "1. Introduction to time series and forecasting",
+    "section": "Read more",
+    "text": "Read more\n\nZeger SL, Irizarry R, Peng RD. On time series analysis of public health and biomedical data. Annual Review of Public Health. 2006;27:57–79. https://doi.org/10.1146/annurev.publhealth.26.021304.144517\nSoyiri IN, Reidpath DD. An overview of health forecasting. Environmental Health and Preventive Medicine. 2013;18:1–9. https://doi.org/10.1007/s12199-012-0294-6\nLutz CS, Huynh MP, Schroeder M, et al. Applying infectious disease forecasting to public health: a path forward using influenza forecasting examples. BMC Public Health. 2019;19:1659. https://doi.org/10.1186/s12889-019-7966-8\n\nThe last slide has the full list of references.\n\nNext, session 2: R, Positron, tidyverse and fpp3"
+  },
+  {
+    "objectID": "sessions/3-graphics-and-decomposition.html",
+    "href": "sessions/3-graphics-and-decomposition.html",
+    "title": "3. Graphics and decomposition",
+    "section": "",
+    "text": "Monday 11 January, 2:00 to 4:00 PM. Lecture, 12 slides, then 60 minutes hands-on.\nThe slides are about 8 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/3-graphics-and-decomposition.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/3-graphics-and-decomposition.html#by-the-end-of-this-session-you-can",
+    "title": "3. Graphics and decomposition",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nPick the right plot for your question\nName what you see: trend, season and unusual months\nRead an ACF plot in plain words\nTake a series apart with decomposition, and read each part"
+  },
+  {
+    "objectID": "sessions/3-graphics-and-decomposition.html#the-hands-on-hour",
+    "href": "sessions/3-graphics-and-decomposition.html#the-hands-on-hour",
+    "title": "3. Graphics and decomposition",
+    "section": "The hands-on hour",
+    "text": "The hands-on hour\nTwo hospitals want more emergency staff. The state health director asks: Is it really getting busier? When are the busy months? Was anything unusual?\n\nIn Positron, choose File &gt; Open Folder and pick 04-Time-Series-Graphics. It is inside the time-series folder. Open this exact folder, or R will not find the data.\nIn the list of files on the left, click hands-on.qmd.\nOpen the hands-on steps in your web browser with the button above, and keep them beside Positron.\nClick inside each grey box and press Ctrl + Shift + Enter (Mac: Cmd + Shift + Enter). Check that your result matches the page.\n\nThe code is complete, so you don’t have to write any. If something goes wrong, look at the help page."
+  },
+  {
+    "objectID": "sessions/3-graphics-and-decomposition.html#key-messages",
+    "href": "sessions/3-graphics-and-decomposition.html#key-messages",
+    "title": "3. Graphics and decomposition",
+    "section": "Key messages",
+    "text": "Key messages\n\nPlot first, and choose the plot from your question.\nUse a rate when the groups have different sizes.\nA tall ACF bar at 12 means a yearly season.\nTrend + season + what is left = the data. Look for the unusual months in what is left."
+  },
+  {
+    "objectID": "sessions/3-graphics-and-decomposition.html#read-more",
+    "href": "sessions/3-graphics-and-decomposition.html#read-more",
+    "title": "3. Graphics and decomposition",
+    "section": "Read more",
+    "text": "Read more\n\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts; 2021. Chapters 2 and 3. https://otexts.com/fpp3/graphics.html\nHamedin MAA, Musa KI, Sulong MR. Time-series decomposition and modeling of dengue cases in Malaysia, 2022–2024. Osong Public Health Res Perspect. 2026;17:50–60. https://doi.org/10.24171/j.phrp.2025.0397\n\nThe last slide has the full list of references.\n\nSession 2: R, Positron, tidyverse and fpp3 Next, session 4: Exponential smoothing"
+  },
+  {
+    "objectID": "sessions/5-arima.html",
+    "href": "sessions/5-arima.html",
+    "title": "5. ARMA and ARIMA",
+    "section": "",
+    "text": "Tuesday 12 January, 11:00 AM to 1:00 PM. Lecture, 12 slides, then 60 minutes hands-on.\nThe slides are about 7 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone."
+  },
+  {
+    "objectID": "sessions/5-arima.html#by-the-end-of-this-session-you-can",
+    "href": "sessions/5-arima.html#by-the-end-of-this-session-you-can",
+    "title": "5. ARMA and ARIMA",
+    "section": "By the end of this session you can",
+    "text": "By the end of this session you can\n\nExplain AR, I and MA in plain words\nSay why we make a series steady before we model it\nRead a name such as ARIMA(1,0,0)(2,1,0)[12]\nCheck the leftovers, and compare ARIMA with exponential smoothing"
+  },
+  {
+    "objectID": "sessions/5-arima.html#the-hands-on-hour",
+    "href": "sessions/5-arima.html#the-hands-on-hour",
+    "title": "5. ARMA and ARIMA",
+    "section": "The hands-on hour",
+    "text": "The hands-on hour\nThe director of Hospital A liked your forecast from the last session, and asks: Would another method give the same answer?\n\nIn Positron, choose File &gt; Open Folder and pick 07-ARMA-ARIMA. It is inside the time-series folder. Open this exact folder, or R will not find the data.\nIn the list of files on the left, click hands-on.qmd.\nOpen the hands-on steps in your web browser with the button above, and keep them beside Positron.\nClick inside each grey box and press Ctrl + Shift + Enter (Mac: Cmd + Shift + Enter). Check that your result matches the page.\n\nThe code is complete, so you don’t have to write any. If something goes wrong, look at the help page."
+  },
+  {
+    "objectID": "sessions/5-arima.html#key-messages",
+    "href": "sessions/5-arima.html#key-messages",
+    "title": "5. ARMA and ARIMA",
+    "section": "Key messages",
+    "text": "Key messages\n\nMake the series steady first. R does this inside ARIMA().\nThe name is a list of ingredients: AR, I, MA, then the same again for the season.\nAlways check the leftovers.\nTry ARIMA and exponential smoothing, and test both."
+  },
+  {
+    "objectID": "sessions/5-arima.html#read-more",
+    "href": "sessions/5-arima.html#read-more",
+    "title": "5. ARMA and ARIMA",
+    "section": "Read more",
+    "text": "Read more\n\nHyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts; 2021. Chapter 9. https://otexts.com/fpp3/arima.html\nSchaffer AL, Dobbins TA, Pearson SA. Interrupted time series analysis using autoregressive integrated moving average (ARIMA) models. BMC Medical Research Methodology. 2021;21:58. https://doi.org/10.1186/s12874-021-01235-8\n\nThe last slide has the full list of references.\n\nSession 4: Exponential smoothing Next, session 6: Time series regression"
+  }
+]

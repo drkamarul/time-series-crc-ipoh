@@ -1,0 +1,41 @@
+---
+title: "Programme"
+subtitle: "11 and 12 January 2027, Clinical Research Centre, Hospital Raja Permaisuri Bainun, Ipoh"
+---
+
+## Day 1: Monday 11 January 2027
+
+::: {.times}
+| Time | What happens |
+|:---|:---|
+| 8:00 – 8:30 AM | Registration and welcome |
+| 8:30 – 10:30 AM | **Session 1.** [Introduction to time series and forecasting](sessions/1-introduction.qmd) |
+| 10:30 – 11:00 AM | Break |
+| 11:00 AM – 1:00 PM | **Session 2.** [R, Positron, tidyverse and fpp3](sessions/2-r-and-positron.qmd) |
+| 1:00 – 2:00 PM | Lunch |
+| 2:00 – 4:00 PM | **Session 3.** [Graphics and decomposition](sessions/3-graphics-and-decomposition.qmd) |
+
+: {tbl-colwidths="[32,68]"}
+:::
+
+## Day 2: Tuesday 12 January 2027
+
+::: {.times}
+| Time | What happens |
+|:---|:---|
+| 8:00 – 8:30 AM | Registration and welcome |
+| 8:30 – 10:30 AM | **Session 4.** [Exponential smoothing](sessions/4-exponential-smoothing.qmd) |
+| 10:30 – 11:00 AM | Break |
+| 11:00 AM – 1:00 PM | **Session 5.** [ARMA and ARIMA](sessions/5-arima.qmd) |
+| 1:00 – 2:00 PM | Lunch |
+| 2:00 – 4:00 PM | **Session 6.** [Time series regression](sessions/6-regression.qmd) |
+| 4:00 – 4:30 PM | Questions and answers |
+
+: {tbl-colwidths="[32,68]"}
+:::
+
+## How a session runs
+
+Sessions 2 to 5 follow the same plan: a short lecture of 35 to 40 minutes, then 60 minutes of hands-on work in Positron, with the rest of the time for setting up and questions.
+
+Session 1 is a lecture with discussion. Session 6 is a lecture in which the speaker runs the code live. You get that code too, so you can repeat it at home.

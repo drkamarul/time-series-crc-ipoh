@@ -1,0 +1,269 @@
+---
+title: "R, Positron, tidyverse and fpp3: hands-on"
+subtitle: "From opening Positron to your first time plot in 60 minutes"
+author: "Prof. Dr. Kamarul Imran Musa"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    grid:
+      body-width: 900px
+    fig-width: 8
+    fig-height: 4
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+## What you will do
+
+By the end of this hour you can:
+
+1. Find your way around Positron and run code.
+2. Read a data file and choose, create and summarise data with `tidyverse`.
+3. Make a summary table with `gtsummary`.
+4. Make a time series table and your first time plot with `fpp3`.
+
+| Minutes | Step |
+|---------|------|
+| 0 to 10 | [Get ready](#get-ready) |
+| 10 to 17 | [Step 1: talk to R](#step-1-talk-to-r) |
+| 17 to 24 | [Step 2: read the data](#step-2-read-the-data) |
+| 24 to 38 | [Step 3: three useful verbs](#step-3-three-useful-verbs) |
+| 38 to 44 | [Step 4: a summary table](#step-4-a-summary-table) |
+| 44 to 55 | [Step 5: your first time plot](#step-5-your-first-time-plot) |
+| 55 to 60 | [Check yourself](#check-yourself) |
+
+**All the code is complete.** You don't have to write any. Open `hands-on.html` in your web browser and read the steps there. Run the same grey boxes in Positron, and check that your results match.
+
+::: {.callout-note title="The story"}
+You help to run the emergency departments (ED) of two hospitals. You receive a file with the number of visits each month from 2015 to 2024. Before any forecast, you need to know what is in the file. The data are **simulated**. No real patients are involved.
+:::
+
+## Get ready
+
+1. Open Positron. Choose **File > Open Folder** and select the folder **02-Introduction-to-R-Positron-tidyverse**. Open this exact folder, not the one above it, or R will not find the data. If Positron asks whether you trust the folder, say yes.
+2. Look at the list of files on the left. Click **hands-on.qmd**. It opens in the middle.
+3. Check the **top right** of the window. It should show R and a version number. If not, click there, choose **New Console Session** and pick R.
+
+Find these five parts of the window:
+
+| Part | Where | What it is for |
+|------|-------|----------------|
+| **Explorer** | Left | Your files |
+| **Editor** | Middle, top | The file you are working on |
+| **Console** | Middle, bottom | R answers here |
+| **Variables** | Right, top | What R remembers now |
+| **Plots** | Right, bottom | Your graphs |
+
+The file may open in a view called **Visual** or **Source**. Both are fine.
+
+**To run a grey box**, click inside it and press {{< kbd Ctrl-Shift-Enter >}} (Mac: {{< kbd Cmd-Shift-Enter >}}). Try it on this one.
+
+```{r}
+2 + 3
+```
+
+**What you should see:** `[1] 5`. The `[1]` only means "the first answer". You have just run R.
+
+## Step 1: talk to R
+
+**Why?** Two ideas are in every line of code today: **giving a name** to something, and **functions**.
+
+```{r}
+visits_today <- 142
+beds <- 30
+
+visits_today / beds
+```
+
+- `<-` means "store this as". Look at the **Variables** panel: `visits_today` and `beds` are now there.
+- R understands small and capital letters as different. `Beds` is not `beds`.
+
+A **function** does a job. It has a name and round brackets, and you put the input inside.
+
+```{r}
+week <- c(142, 138, 150, 129, 133, 118, 124)
+
+mean(week)
+round(mean(week))
+```
+
+- `c()` puts several numbers together.
+- `mean()` gives the average, and `round()` removes the decimals.
+
+Now open the three packages. Do this every time you start R.
+
+```{r}
+library(tidyverse)   # reading, sorting and plotting data
+library(fpp3)        # time series tools
+library(gtsummary)   # neat summary tables
+```
+
+Some messages appear. That is normal. Text after `#` is a note for people, and R ignores it.
+
+## Step 2: read the data
+
+**Why?** Your own data will usually come as a file. A `.csv` file is a simple table, and any spreadsheet program can save one.
+
+```{r}
+ed <- read_csv("data/ed_visits_monthly.csv")
+
+ed
+```
+
+**What you should see:** a table with `r nrow(ed)` rows and `r ncol(ed)` columns. Only the first 10 rows are printed.
+
+- `month`: the month
+- `hospital`: Hospital A or Hospital B
+- `visits`: the number of ED visits in that month
+- `population`: the number of people the hospital serves
+
+Under each name, `<chr>` means text and `<dbl>` means a number.
+
+::: {.callout-tip title="See the whole table" collapse="true"}
+In the **Variables** panel, click the small table picture beside `ed`. The whole table opens, and you can scroll and sort it.
+:::
+
+## Step 3: three useful verbs
+
+**Why?** Most data work is choosing rows, making columns and summarising. The sign `|>` joins the steps. Read it as "**and then**".
+
+### Keep some rows: `filter()`
+
+```{r}
+ed |>
+  filter(hospital == "Hospital A", visits > 5900)
+```
+
+**Read it aloud:** take `ed`, and then keep the rows where the hospital is A and the visits are more than 5,900. Notice the two equal signs `==`. They ask a question: "is it equal?"
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+busy <- ed |> filter(hospital == "Hospital A", visits > 5900)
+```
+
+**What you should see:** only `r nrow(busy)` months were that busy.
+
+### Make a new column: `mutate()`
+
+Hospital A serves more people, so we cannot compare the visits directly. We make a **rate**: visits for every 1,000 people.
+
+```{r}
+ed <- ed |>
+  mutate(rate = visits / population * 1000)
+
+ed
+```
+
+**What you should see:** a new column, `rate`, on the right. We stored the result as `ed` again, so R remembers it.
+
+### Shrink to one answer: `summarise()`
+
+```{r}
+compare <- ed |>
+  group_by(hospital) |>
+  summarise(
+    average_visits = round(mean(visits)),
+    average_rate = round(mean(rate), 1)
+  )
+
+compare
+```
+
+**How to read it:** `group_by()` gives one answer for each hospital. Hospital A has more visits (`r format(compare$average_visits[1], big.mark = ",")` against `r format(compare$average_visits[2], big.mark = ",")`). But for every 1,000 people, Hospital **B** has more (`r compare$average_rate[2]` against `r compare$average_rate[1]`). The rate tells a different story from the count.
+
+## Step 4: a summary table
+
+**Why?** Papers and reports need a clean table. `gtsummary` makes it for you.
+
+```{r}
+ed |>
+  select(hospital, visits, rate) |>
+  tbl_summary(
+    by = hospital,
+    label = list(visits ~ "ED visits per month",
+                 rate ~ "Visits per 1,000 people")
+  )
+```
+
+**How to read it:** the first number is the middle month (**median**). The numbers in brackets hold the middle half of the months. `select()` chose the columns we wanted.
+
+## Step 5: your first time plot
+
+**Why?** R still thinks that `month` is only text. We must tell R which column is time. This makes a time series table, called a **tsibble**.
+
+```{r}
+ed_ts <- ed |>
+  mutate(month = yearmonth(month)) |>
+  as_tsibble(index = month, key = hospital)
+
+ed_ts
+```
+
+- `yearmonth()` turns the text into real months.
+- **index** is the time column. **key** says which series each row belongs to.
+
+**What you should see:** `[1M]` in the first line. R has found that the data are monthly. Below it, `hospital [2]` means two series.
+
+Now draw it.
+
+```{r}
+#| label: fig-first
+#| fig-cap: "Monthly ED visits at two hospitals (simulated)"
+#| fig-alt: "Two lines from 2015 to 2024. Hospital A is above Hospital B. Both rise slowly, repeat a yearly wave and drop in 2020."
+ed_ts |>
+  autoplot(visits) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**What you should see:** two lines that rise slowly, with a wave every year and a sharp drop in April to June 2020. You have made your first time series plot. After lunch we learn to read it properly.
+
+::: {.callout-tip title="If you finish early" collapse="true"}
+- In the last box, change `visits` to `rate` and run it again. Which hospital is higher now?
+- In the first box of Step 3, change `5900` to `5500`. How many rows do you see?
+:::
+
+## Check yourself
+
+- [ ] I can find the Explorer, Editor, Console, Variables and Plots.
+- [ ] I can run a grey box.
+- [ ] I can say what `<-` and `|>` mean.
+- [ ] I can say what `filter()`, `mutate()` and `summarise()` do.
+- [ ] I can say what the index and the key of a tsibble are.
+
+**Make a web page from your file.** Press {{< kbd Ctrl-Shift-K >}} (Mac: {{< kbd Cmd-Shift-K >}}). R runs everything from the top and makes a new `hands-on.html`. It can take a minute.
+
+## Common errors
+
+| Message | What to do |
+|---------|------------|
+| `could not find function "read_csv"` | Run the box with the three `library()` lines. |
+| `there is no package called ...` | The package is not installed. Run `check-setup.R` from the installation guide. |
+| `'data/ed_visits_monthly.csv' does not exist` | Open the folder **02-Introduction-to-R-Positron-tidyverse** itself with **File > Open Folder**. |
+| `object 'ed' not found` | An earlier box was skipped. Run the boxes from the top. |
+| `unexpected symbol` or `unexpected end of input` | A comma, bracket or quotation mark is missing. Compare with the web page. |
+| The Console shows `+` and waits | R thinks the line is not finished. Click in the Console and press {{< kbd Esc >}}. |
+
+## Key messages
+
+- `<-` stores something under a name. `|>` means "and then".
+- `filter()` keeps rows, `mutate()` makes columns, `summarise()` gives one answer.
+- `as_tsibble()` tells R which column is time. We use it in every session.
+- Errors are normal. Check the spelling, the brackets and the boxes above.
+
+## Sources and references
+
+1. Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. Section 2.1. <https://otexts.com/fpp3/tsibbles.html>
+2. Wickham H, Averick M, Bryan J, et al. Welcome to the tidyverse. *Journal of Open Source Software*. 2019;4(43):1686. <https://doi.org/10.21105/joss.01686>
+3. Sjoberg DD, Whiting K, Curry M, Lavery JA, Larmarange J. Reproducible summary tables with the gtsummary package. *The R Journal*. 2021;13(1):570–580. <https://doi.org/10.32614/RJ-2021-053>
+4. Posit. *Positron documentation*. <https://positron.posit.co>
+
+**Data:** `data/ed_visits_monthly.csv`, simulated for teaching.

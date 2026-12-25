@@ -1,0 +1,334 @@
+---
+title: "Exponential Smoothing: hands-on"
+subtitle: "Forecast next year's emergency visits in 60 minutes"
+author: "Prof. Dr. Kamarul Imran Musa"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    grid:
+      body-width: 900px
+    fig-width: 8
+    fig-height: 4
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+## What you will do
+
+By the end of this hour you can:
+
+1. Run R code from a Quarto file in Positron.
+2. Describe the data with a plot and a `gtsummary` table.
+3. Fit exponential smoothing models with `fpp3` and choose between them fairly.
+4. Forecast the next 12 months and report the forecast **with its interval**.
+
+| Minutes | Step |
+|---------|------|
+| 0 to 5 | [Get ready](#get-ready) |
+| 5 to 15 | [Step 1: look at the data](#step-1-look-at-the-data) |
+| 15 to 22 | [Step 2: hide the last year](#step-2-hide-the-last-year) |
+| 22 to 35 | [Step 3: build the forecast in three stages](#step-3-build-the-forecast-in-three-stages) |
+| 35 to 45 | [Step 4: which model is best?](#step-4-which-model-is-best) |
+| 45 to 55 | [Step 5: forecast 2025](#step-5-forecast-2025) |
+| 55 to 60 | [Check yourself](#check-yourself) |
+
+**All the code is complete.** You don't have to write any. Open `hands-on.html` in your web browser and read the steps there. Run the same grey boxes in Positron, and check that your results match.
+
+::: {.callout-note title="The story"}
+You help to run the emergency department (ED) of Hospital A. It is the end of December 2024. The director asks: *"How many patients should we expect each month next year?"* The data are **simulated**. No real patients are involved.
+:::
+
+## Get ready
+
+1. In Positron, choose **File > Open Folder** and select the folder **06-Exponential-Smoothing**. Open this exact folder, not the one above it, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Check the **top right** of the window. It should show R and a version number. If not, click there, choose **New Console Session** and pick R.
+
+**To run a grey box**, click inside it and press {{< kbd Ctrl-Shift-Enter >}} (on a Mac, {{< kbd Cmd-Shift-Enter >}}). Try it on this one. It opens the packages, which you do once each time you start.
+
+```{r}
+library(tidyverse)   # reading, sorting and plotting data
+library(fpp3)        # time series and forecasting
+library(gtsummary)   # neat summary tables
+```
+
+Some messages appear. That is normal.
+
+## Step 1: look at the data
+
+**Why?** Never forecast a series you have not looked at.
+
+Read the file and tell R which column is time.
+
+```{r}
+ed <- read_csv("data/ed_visits_monthly.csv") |>
+  mutate(month = yearmonth(month)) |>
+  as_tsibble(index = month, key = hospital)
+
+ed
+```
+
+::: {.callout-tip title="Reading the code" collapse="true"}
+- `<-` means "store this as". We store the data as `ed`.
+- `|>` means "and then".
+- `yearmonth()` turns the text `2015-01` into a real month.
+- `as_tsibble()` makes a time series table. The **index** is time. The **key** says which series each row belongs to.
+:::
+
+There are `r nrow(ed)` rows: two hospitals, 120 months each. Now make a summary table.
+
+```{r}
+ed |>
+  as_tibble() |>
+  select(hospital, visits) |>
+  tbl_summary(by = hospital,
+              label = visits ~ "ED visits per month")
+```
+
+**How to read it:** each cell shows the middle month (median) and the range that holds the middle half of the months. Hospital A is the busier one.
+
+From here we use Hospital A only.
+
+```{r}
+#| label: fig-look
+#| fig-cap: "Monthly ED visits at Hospital A (simulated)"
+#| fig-alt: "Line chart of monthly ED visits at Hospital A, 2015 to 2024, with a slow rise, a yearly pattern and a sharp drop in 2020"
+hospital_a <- ed |>
+  filter(hospital == "Hospital A")
+
+hospital_a |>
+  autoplot(visits) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**What you should see:** a slow rise (**trend**), a wave that repeats every year (**season**), and a sudden drop in April to June 2020.
+
+## Step 2: hide the last year
+
+**Why?** We want an honest test. We hide 2024 from R, forecast it, and then compare with what really happened.
+
+```{r}
+train <- hospital_a |>
+  filter(year(month) <= 2023)
+
+nrow(train)
+```
+
+**What you should see:** `r nrow(filter(hospital_a, year(month) <= 2023))`, which is 9 years of 12 months. The models will learn from `train` only.
+
+## Step 3: build the forecast in three stages
+
+**Why?** To see what each part (level, trend, season) adds.
+
+`ETS` stands for **E**rror, **T**rend, **S**eason. The letter `"N"` means *none* and `"A"` means *additive* (add this part).
+
+```{r}
+models <- train |>
+  model(
+    level = ETS(visits ~ error("A") + trend("N") + season("N")),
+    level_trend = ETS(visits ~ error("A") +
+                        trend("A") + season("N")),
+    holt_winters = ETS(visits ~ error("A") +
+                         trend("A") + season("A"))
+  )
+```
+
+Nothing is printed. That is normal, because the result is stored in `models`. Now forecast 12 months and draw them against the real 2024.
+
+```{r}
+#| label: fig-three
+#| fig-cap: "Three forecasts for 2024. The black line is what really happened."
+#| fig-alt: "Three panels. Level and level plus trend give straight lines that miss the yearly pattern. Holt-Winters follows the real values closely."
+#| fig-height: 6
+forecasts <- models |>
+  forecast(h = 12)
+
+forecasts |>
+  autoplot(filter(hospital_a, year(month) >= 2021),
+           level = NULL) +
+  facet_wrap(~ .model, ncol = 1) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**How to read it:**
+
+- `level` is a flat line. It misses the yearly wave.
+- `level_trend` is a sloping line. It still misses the wave.
+- `holt_winters` has all three parts, and it follows the real line closely.
+
+## Step 4: which model is best?
+
+**Why?** Your eyes are a good start, but a number is easier to defend.
+
+We add two more: a very simple **benchmark**, where every month is the same as that month last year, and `ETS(visits)`, where **R chooses** the parts for you.
+
+```{r}
+all_models <- train |>
+  model(
+    same_as_last_year = SNAIVE(visits),
+    holt_winters = ETS(visits ~ error("A") +
+                         trend("A") + season("A")),
+    level = ETS(visits ~ error("A") + trend("N") + season("N")),
+    r_chooses = ETS(visits)
+  )
+```
+
+```{r}
+#| label: scores
+scores <- all_models |>
+  forecast(h = 12) |>
+  accuracy(hospital_a) |>
+  select(.model, MAE, MAPE) |>
+  arrange(MAE)
+
+scores
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+s <- function(m, v) scores[[v]][scores$.model == m]
+```
+
+**How to read it:** smaller is better.
+
+- **MAE** is the typical miss in visits. `r_chooses` misses by about `r round(s("r_chooses", "MAE"))` visits a month.
+- **MAPE** is the same idea in percent, here about `r round(s("r_chooses", "MAPE"), 1)`%.
+- `level` is worse than the benchmark, so it is not worth using.
+- `r_chooses` and `holt_winters` both beat the benchmark, and they are close to each other.
+
+Which parts did R choose?
+
+```{r}
+all_models |>
+  select(r_chooses)
+```
+
+The three letters are Error, Trend and Season. `ETS(A,N,A)` means **no separate trend** and an additive season.
+
+::: {.callout-note title="But the plot has a trend. Why did R leave it out?"}
+The level moves up a little every month, so it already follows the slow rise. R then judged that a separate trend did not improve the fit enough to be worth a more complicated model. The two models give similar forecasts here.
+:::
+
+## Step 5: forecast 2025
+
+**Why?** The test is over. Now we use **all** the data, including 2024, to answer the director.
+
+```{r}
+final_model <- hospital_a |>
+  model(final = ETS(visits))
+
+final_model
+```
+
+```{r}
+#| label: fig-final
+#| fig-cap: "Forecast of ED visits at Hospital A for 2025, with 80% and 95% prediction intervals"
+#| fig-alt: "Forecast line for 2025 that repeats the yearly pattern, with shaded bands that widen towards December"
+next_year <- final_model |>
+  forecast(h = 12)
+
+next_year |>
+  autoplot(filter(hospital_a, year(month) >= 2021)) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+::: {.callout-note title="The letters changed"}
+With one more year of data, R now picks `ETS(A,A,A)`, so the trend is included. This happens when two models are almost equally good. It is a reminder that a model is a tool, not the truth.
+:::
+
+A director wants numbers, so make a table.
+
+```{r}
+forecast_table <- next_year |>
+  hilo(level = 95) |>
+  unpack_hilo(`95%`) |>
+  as_tibble() |>
+  select(month, forecast = .mean,
+         low = `95%_lower`, high = `95%_upper`) |>
+  mutate(across(c(forecast, low, high), round))
+
+forecast_table
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+f <- function(i, v) format(round(forecast_table[[v]][i], -1), big.mark = ",")
+```
+
+**How to read it:** in January 2025 we expect about **`r f(1, "forecast")`** visits. If the model is right, the real number should fall between about **`r f(1, "low")` and `r f(1, "high")`**, 95 times out of 100. By December the range is wider, `r f(12, "low")` to `r f(12, "high")`, because we know less about the far future.
+
+**What you could tell the director:**
+
+> "We expect about `r f(1, "forecast")` emergency visits in January, and very likely between `r f(1, "low")` and `r f(1, "high")`. The middle of the year should be quieter. This assumes the pattern of past years continues."
+
+Save the table so you can open it in Excel.
+
+```{r}
+#| eval: false
+write_csv(forecast_table, "forecast-2025.csv")
+```
+
+::: {.callout-tip title="Optional, if you have time: what about Hospital B?" collapse="true"}
+The same code works for another series. Only the name in quotes changes.
+
+```{r}
+#| label: fig-b
+#| fig-cap: "Forecast of ED visits at Hospital B for 2025 (simulated)"
+#| fig-alt: "Forecast for Hospital B in 2025 with widening prediction intervals"
+hospital_b <- ed |>
+  filter(hospital == "Hospital B")
+
+hospital_b |>
+  model(final = ETS(visits)) |>
+  forecast(h = 12) |>
+  autoplot(filter(hospital_b, year(month) >= 2021)) +
+  labs(x = "Month", y = "ED visits per month")
+```
+:::
+
+## Check yourself
+
+Can you say "yes" to each one?
+
+- [ ] I can run a grey box in Positron.
+- [ ] I can point to the trend and the season in the plot.
+- [ ] I can explain why we hid the year 2024.
+- [ ] I can say why a benchmark is needed.
+- [ ] I can read the forecast **and** its interval aloud in plain words.
+
+**To make your own report**, press {{< kbd Ctrl-Shift-K >}} (Mac: {{< kbd Cmd-Shift-K >}}). Positron runs everything and shows the finished page.
+
+## Common errors
+
+| Message | What it means | What to do |
+|---------|---------------|------------|
+| `could not find function "read_csv"` | The packages are not open | Run the first grey box again |
+| `'data/ed_visits_monthly.csv' does not exist` | The wrong folder is open | **File > Open Folder**, choose `06-Exponential-Smoothing` |
+| `object 'train' not found` | An earlier box was skipped | Run the boxes again from the top, in order |
+| `there is no package called 'fpp3'` | The package is not installed | Run `check-setup.R` from the installation guide |
+
+## Key messages
+
+- Plot first, then add only the parts you see: level, trend, season.
+- Test on data the model has not seen, and compare with a simple benchmark.
+- Report the interval, not only the best guess.
+- The method carries the past forward. It does not know *why* visits change.
+
+## Sources and references
+
+1. Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. Chapter 8. <https://otexts.com/fpp3/exponential-smoothing.html>
+2. Winters PR. Forecasting sales by exponentially weighted moving averages. *Management Science*. 1960;6(3):324–342. <https://doi.org/10.1287/mnsc.6.3.324>
+3. Champion R, Kinsman LD, Lee GA, et al. Forecasting emergency department presentations. *Australian Health Review*. 2007;31(1):83–90. <https://doi.org/10.1071/ah070083>
+4. Quarto. *Positron*. <https://quarto.org/docs/tools/positron/>
+
+**Data:** `data/ed_visits_monthly.csv`, simulated for teaching. Hospitals A and B, January 2015 to December 2024.

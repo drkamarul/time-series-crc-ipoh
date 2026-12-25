@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" font-family="Source Sans Pro,Segoe UI,Arial,sans-serif" font-size="17">
+<title>Monthly emergency visits at Hospital A, 2019 to 2024, with a forecast for 2025 (simulated data)</title>
+<rect width="400" height="330" fill="#fff"/>
+<line x1="52" x2="390" y1="296.0" y2="296.0" stroke="#e3e7ea"/><text x="44" y="302.0" text-anchor="end" fill="#5c656c">2,000</text>
+<line x1="52" x2="390" y1="241.8" y2="241.8" stroke="#e3e7ea"/><text x="44" y="247.8" text-anchor="end" fill="#5c656c">3,000</text>
+<line x1="52" x2="390" y1="187.5" y2="187.5" stroke="#e3e7ea"/><text x="44" y="193.5" text-anchor="end" fill="#5c656c">4,000</text>
+<line x1="52" x2="390" y1="133.3" y2="133.3" stroke="#e3e7ea"/><text x="44" y="139.3" text-anchor="end" fill="#5c656c">5,000</text>
+<line x1="52" x2="390" y1="79.1" y2="79.1" stroke="#e3e7ea"/><text x="44" y="85.1" text-anchor="end" fill="#5c656c">6,000</text>
+<line x1="52" x2="390" y1="24.8" y2="24.8" stroke="#e3e7ea"/><text x="44" y="30.8" text-anchor="end" fill="#5c656c">7,000</text>
+<text x="74.4" y="318" text-anchor="middle" fill="#5c656c">2019</text>
+<text x="123.3" y="318" text-anchor="middle" fill="#5c656c">2020</text>
+<text x="172.1" y="318" text-anchor="middle" fill="#5c656c">2021</text>
+<text x="221.0" y="318" text-anchor="middle" fill="#5c656c">2022</text>
+<text x="269.9" y="318" text-anchor="middle" fill="#5c656c">2023</text>
+<text x="318.7" y="318" text-anchor="middle" fill="#5c656c">2024</text>
+<text x="367.6" y="318" text-anchor="middle" fill="#5c656c">2025</text>
+<polygon points="345.2,56.5 349.3,62.2 353.3,74.9 357.4,90.4 361.5,92.8 365.6,89.3 369.6,89.7 373.7,68.1 377.8,59.6 381.9,37.6 385.9,33.7 390.0,24.0 390.0,118.2 385.9,125.1 381.9,126.1 377.8,145.0 373.7,150.5 369.6,168.8 365.6,165.1 361.5,165.1 357.4,159.0 353.3,139.7 349.3,122.8 345.2,112.6" fill="#ff7518" opacity=".22"/>
+<polyline points="52.0,127.6 56.1,139.1 60.1,164.5 64.2,167.7 68.3,182.3 72.4,172.9 76.4,178.5 80.5,165.3 84.6,161.2 88.7,145.9 92.7,126.9 96.8,132.8 100.9,127.9 104.9,133.5 109.0,148.3 113.1,225.7 117.2,246.5 121.2,236.5 125.3,180.7 129.4,145.5 133.4,151.4 137.5,128.5 141.6,115.7 145.7,116.2 149.7,107.2 153.8,134.6 157.9,134.9 162.0,158.7 166.0,140.1 170.1,155.2 174.2,160.3 178.2,140.8 182.3,144.9 186.4,108.9 190.5,122.4 194.5,122.0 198.6,111.6 202.7,112.0 206.7,131.0 210.8,149.1 214.9,140.6 219.0,132.4 223.0,166.4 227.1,127.1 231.2,131.1 235.3,105.7 239.3,120.4 243.4,102.9 247.5,111.6 251.5,115.8 255.6,132.4 259.7,131.5 263.8,132.4 267.8,149.8 271.9,143.6 276.0,141.7 280.0,110.6 284.1,101.5 288.2,110.4 292.3,80.0 296.3,105.6 300.4,112.9 304.5,128.0 308.6,137.2 312.6,138.1 316.7,133.1 320.8,140.0 324.8,126.0 328.9,113.8 333.0,88.4 337.1,69.1 341.1,94.3" fill="none" stroke="#2780e3" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="341.1,94.3 345.2,84.6 349.3,92.5 353.3,107.3 357.4,124.6 361.5,129.0 365.6,127.2 369.6,129.2 373.7,109.3 377.8,102.3 381.9,81.8 385.9,79.4 390.0,71.1" fill="none" stroke="#d65400" stroke-width="3.4" stroke-linejoin="round"/>
+<text x="129.2" y="251.5" text-anchor="start" fill="#373a3c" font-weight="700" font-size="19">April to June 2020</text>
+<text x="56.1" y="60.1" text-anchor="start" fill="#1a62b5" font-weight="700" font-size="19">A yearly wave</text>
+<text x="390.0" y="198.4" text-anchor="end" fill="#b84700" font-weight="700" font-size="19">Forecast</text>
+</svg>

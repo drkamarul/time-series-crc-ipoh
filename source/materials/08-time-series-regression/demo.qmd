@@ -1,0 +1,266 @@
+---
+title: "Time series regression: live demo"
+subtitle: "Does PM2.5 bring more patients the next day?"
+author: "Prof. Dr. Kamarul Imran Musa"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    grid:
+      body-width: 900px
+    fig-width: 8
+    fig-height: 4
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+## About this demo
+
+**Objectives.** By the end you can follow how a time series regression is built, checked and reported.
+
+The speaker runs this file in class (about 35 minutes). You can repeat it at home: the code is complete. Open the folder **08-time-series-regression** in Positron, click inside a grey box and press {{< kbd Ctrl-Shift-Enter >}} (Mac: {{< kbd Cmd-Shift-Enter >}}).
+
+The data are **simulated**: daily respiratory visits to one emergency department in 2023 and 2024, with PM2.5 (fine dust, µg/m³) and temperature (°C).
+
+::: {.callout-note title="Two extra packages"}
+Demo 7 needs `broom.helpers` (for the table). Demo 9 needs `mgcv`, which normally comes with R. If one is missing, run this once: `install.packages(c("broom.helpers", "mgcv"))`
+:::
+
+```{r}
+library(tidyverse)   # reading, sorting and plotting data
+library(fpp3)        # time series and forecasting
+library(gtsummary)   # neat summary tables
+```
+
+## Demo 1: read the data
+
+```{r}
+resp <- read_csv("data/respiratory_daily.csv") |>
+  mutate(
+    day = wday(date, label = TRUE, week_start = 1),
+    day = factor(day, ordered = FALSE),
+    pm25_yesterday = lag(pm25)
+  ) |>
+  filter(!is.na(pm25_yesterday)) |>
+  as_tsibble(index = date)
+
+resp
+```
+
+`lag(pm25)` moves PM2.5 down one row, so each day sits beside yesterday's air.
+
+```{r}
+#| label: fig-series
+#| fig-cap: "Daily visits, PM2.5 and temperature (simulated)"
+#| fig-alt: "Three stacked line charts of visits, PM2.5 with two haze episodes, and temperature"
+#| fig-height: 5
+resp |>
+  pivot_longer(c(visits, pm25, temperature)) |>
+  autoplot(value) +
+  facet_wrap(~ name, ncol = 1, scales = "free_y") +
+  labs(x = "Date", y = NULL) +
+  theme(legend.position = "none")
+```
+
+## Demo 2: describe the data
+
+```{r}
+resp |>
+  as_tibble() |>
+  mutate(year = year(date)) |>
+  select(year, visits, pm25, temperature) |>
+  tbl_summary(
+    by = year,
+    label = list(visits ~ "Respiratory visits per day",
+                 pm25 ~ "PM2.5 (µg/m³)",
+                 temperature ~ "Temperature (°C)")
+  )
+```
+
+## Demo 3: the simplest model
+
+```{r}
+#| label: fig-scatter
+#| fig-cap: "Visits against PM2.5 on the day before"
+#| fig-alt: "Scatter plot with an upward sloping line"
+resp |>
+  ggplot(aes(x = pm25_yesterday, y = visits)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm") +
+  labs(x = "PM2.5 yesterday (µg/m³)", y = "Visits today")
+```
+
+```{r}
+resp |>
+  model(TSLM(visits ~ pm25_yesterday)) |>
+  tidy() |>
+  select(term, estimate, std.error, p.value)
+```
+
+`~` reads as "is explained by". The estimate is the number of extra visits for **one** more unit of PM2.5. We don't trust it yet, because time and temperature are missing.
+
+## Demo 4: the full model
+
+```{r}
+full <- resp |>
+  model(
+    TSLM(visits ~ trend() + day + pm25_yesterday + temperature)
+  )
+
+tidy(full) |>
+  select(term, estimate, std.error, p.value)
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+est <- tidy(full)
+v <- function(t, d) sprintf(paste0("%.", d, "f"), abs(est$estimate[est$term == t]))
+```
+
+**How to read it**, when the other things in the model stay the same:
+
+- `dayTue`: Tuesdays have about `r v("dayTue", 0)` fewer visits than **Mondays**. Every day is compared with Monday.
+- `pm25_yesterday`: one more unit goes with `r v("pm25_yesterday", 2)` more visits, so **10 more units go with about `r sprintf("%.1f", 10 * as.numeric(v("pm25_yesterday", 5)))` more visits**.
+- `temperature`: one degree hotter goes with about `r v("temperature", 0)` more visits.
+
+## Demo 5: check the leftovers
+
+```{r}
+#| label: fig-resid
+#| fig-cap: "Leftovers of the full model"
+#| fig-alt: "Residuals over time, their ACF and a histogram. The first ACF bars are outside the dashed lines."
+#| fig-height: 5
+full |>
+  gg_tsresiduals()
+```
+
+The first bars (bottom left) are too tall. Neighbouring days are still alike, so the confidence interval would be too narrow.
+
+## Demo 6: add ARIMA errors
+
+```{r}
+better <- resp |>
+  model(
+    ARIMA(visits ~ trend() + day + pm25_yesterday + temperature +
+            pdq(1, 0, 0) + PDQ(0, 0, 0))
+  )
+
+better |>
+  augment() |>
+  features(.innov, ljung_box, lag = 14)
+```
+
+The p-value is large, so no clear memory is left. This is good.
+
+## Demo 7: report it
+
+```{r}
+result <- tidy(better) |>
+  filter(term == "pm25_yesterday") |>
+  mutate(
+    per_10_units = 10 * estimate,
+    low  = 10 * (estimate - 1.96 * std.error),
+    high = 10 * (estimate + 1.96 * std.error)
+  ) |>
+  select(per_10_units, low, high)
+
+result
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+q <- function(x) sprintf("%.1f", x)
+```
+
+> "After allowing for trend, day of the week and temperature, a 10 µg/m³ rise in PM2.5 was associated with `r q(result$per_10_units)` more respiratory visits the next day (95% confidence interval `r q(result$low)` to `r q(result$high)`)."
+
+`gtsummary` can make a table for a paper from an ordinary regression, `lm()`. It gives the same estimates as `TSLM()`, with the narrower intervals of Demo 4, so report the interval above and not the one in this table.
+
+```{r}
+resp |>
+  as_tibble() |>
+  mutate(trend = row_number()) |>
+  lm(visits ~ trend + day + pm25_yesterday + temperature,
+     data = _) |>
+  tbl_regression(
+    label = list(trend ~ "Trend (per day)",
+                 day ~ "Day of the week",
+                 pm25_yesterday ~ "PM2.5 yesterday (per 1 µg/m³)",
+                 temperature ~ "Temperature (per 1 °C)")
+  )
+```
+
+## Demo 8: a "what if" question
+
+Make two versions of the next seven days: clean air and haze.
+
+```{r}
+next_week <- new_data(resp, 7) |>
+  mutate(day = wday(date, label = TRUE, week_start = 1),
+         day = factor(day, ordered = FALSE),
+         temperature = 28)
+
+what_if <- scenarios(
+  clean_air = next_week |> mutate(pm25_yesterday = 15),
+  haze      = next_week |> mutate(pm25_yesterday = 70)
+)
+```
+
+```{r}
+#| label: fig-whatif
+#| fig-cap: "Expected visits in the first week of 2025 with clean air and with haze"
+#| fig-alt: "Two forecast lines for seven days. The haze line is higher than the clean air line."
+december <- resp |>
+  filter(date >= as.Date("2024-12-01"))
+
+december |>
+  autoplot(visits) +
+  autolayer(forecast(full, what_if), level = NULL) +
+  labs(x = "Date", y = "Respiratory visits")
+```
+
+Use this only within the range of PM2.5 that you have seen before.
+
+## Demo 9: a curve with GAM
+
+```{r}
+#| label: fig-gam
+#| fig-cap: "The effect of yesterday's PM2.5 as a smooth curve"
+#| fig-alt: "A smooth curve that rises and then becomes slightly flatter at high PM2.5"
+library(mgcv)
+
+curve_model <- gam(
+  visits ~ as.numeric(date) + day + temperature + s(pm25_yesterday),
+  data = resp, method = "REML"
+)
+
+plot(curve_model,
+     xlab = "PM2.5 yesterday (µg/m³)", ylab = "Effect on visits")
+```
+
+`s()` means smooth: R finds the shape. The curve bends only a little, so the straight line in Demo 4 was good enough for these data. The dashed lines show the uncertainty. They are wide apart on the right, because very bad days are rare.
+
+## Key messages
+
+- Put trend and season in first, then look at the predictor.
+- Think about delay and confounders, and check the leftovers.
+- If the plot bends, think GAM.
+- Finish with one plain sentence and an interval.
+
+## Sources and references
+
+1. Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. Chapters 7 and 10. <https://otexts.com/fpp3/regression.html>
+2. Bhaskaran K, Gasparrini A, Hajat S, et al. Time series regression studies in environmental epidemiology. *Int J Epidemiol*. 2013;42:1187–95. <https://doi.org/10.1093/ije/dyt092>
+3. Wood SN. *Generalized Additive Models: An Introduction with R*. 2nd ed. Boca Raton: CRC Press; 2017.
+4. Sjoberg DD, Whiting K, Curry M, et al. Reproducible summary tables with the gtsummary package. *The R Journal*. 2021;13(1):570–580. <https://doi.org/10.32614/RJ-2021-053>
+
+**Data:** `data/respiratory_daily.csv`, simulated for teaching with `R/make_data.R`.

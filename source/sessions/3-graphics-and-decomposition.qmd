@@ -1,0 +1,53 @@
+---
+title: "3. Graphics and decomposition"
+subtitle: "Look first. Then take the series apart"
+---
+
+::: {.slot}
+**Monday 11 January, 2:00 to 4:00 PM.** Lecture, 12 slides, then 60 minutes hands-on.
+:::
+
+::: {.actions}
+[Open the slides](../materials/04-Time-Series-Graphics/slides.html){.btn .btn-primary target="_blank"}
+[Open the hands-on steps](../materials/04-Time-Series-Graphics/hands-on.html){.btn .btn-primary target="_blank"}
+[Download this session's folder (ZIP)](../downloads/04-Time-Series-Graphics.zip){.btn .btn-outline-primary download="04-Time-Series-Graphics.zip"}
+:::
+
+The slides are about 8 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone.
+
+## By the end of this session you can
+
+1. Pick the **right plot** for your question
+2. Name what you see: **trend**, **season** and **unusual months**
+3. Read an **ACF plot** in plain words
+4. Take a series apart with **decomposition**, and read each part
+
+## The hands-on hour
+
+Two hospitals want more emergency staff. The state health director asks: *Is it really getting busier? When are the busy months? Was anything unusual?*
+
+1. In Positron, choose **File > Open Folder** and pick `04-Time-Series-Graphics`. It is inside the `time-series` folder. Open this exact folder, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Open the hands-on steps in your web browser with the button above, and keep them beside Positron.
+4. Click inside each grey box and press **Ctrl + Shift + Enter** (Mac: **Cmd + Shift + Enter**). Check that your result matches the page.
+
+The code is complete, so you don't have to write any. If something goes wrong, look at the [help page](../help.qmd).
+
+## Key messages
+
+- Plot first, and choose the plot from your question.
+- Use a rate when the groups have different sizes.
+- A tall ACF bar at 12 means a yearly season.
+- Trend + season + what is left = the data. Look for the unusual months in what is left.
+
+## Read more
+
+- Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. OTexts; 2021. Chapters 2 and 3. <https://otexts.com/fpp3/graphics.html>
+- Hamedin MAA, Musa KI, Sulong MR. Time-series decomposition and modeling of dengue cases in Malaysia, 2022–2024. *Osong Public Health Res Perspect*. 2026;17:50–60. <https://doi.org/10.24171/j.phrp.2025.0397>
+
+The last slide has the full list of references.
+
+::: {.actions}
+[Session 2: R, Positron, tidyverse and fpp3](2-r-and-positron.qmd){.btn .btn-outline-secondary}
+[Next, session 4: Exponential smoothing](4-exponential-smoothing.qmd){.btn .btn-outline-secondary}
+:::

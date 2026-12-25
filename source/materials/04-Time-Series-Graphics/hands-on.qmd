@@ -1,0 +1,308 @@
+---
+title: "Graphics and decomposition: hands-on"
+subtitle: "See the story in two hospitals' emergency visits in 60 minutes"
+author: "Prof. Dr. Kamarul Imran Musa"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    grid:
+      body-width: 900px
+    fig-width: 8
+    fig-height: 4
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+## What you will do
+
+By the end of this hour you can:
+
+1. Draw a time plot and compare two hospitals **fairly**.
+2. Find the busy months with a seasonal plot and a subseries plot.
+3. Read an ACF plot.
+4. Split a series into trend, season and what is left, and find the unusual months.
+
+| Minutes | Step |
+|---------|------|
+| 0 to 5 | [Get ready](#get-ready) |
+| 5 to 15 | [Step 1: look at the data](#step-1-look-at-the-data) |
+| 15 to 23 | [Step 2: compare fairly](#step-2-compare-fairly) |
+| 23 to 35 | [Step 3: find the busy months](#step-3-find-the-busy-months) |
+| 35 to 42 | [Step 4: does it remember its past?](#step-4-does-it-remember-its-past) |
+| 42 to 55 | [Step 5: take the series apart](#step-5-take-the-series-apart) |
+| 55 to 60 | [Check yourself](#check-yourself) |
+
+**All the code is complete.** You don't have to write any. Open `hands-on.html` in your web browser and read the steps there. Run the same grey boxes in Positron, and check that your results match.
+
+::: {.callout-note title="The story"}
+Two hospitals want more emergency department (ED) staff. The state health director asks you three questions: *Is it really getting busier? When are the busy months? Was anything unusual?* The data are **simulated**. No real patients are involved.
+:::
+
+## Get ready
+
+1. In Positron, choose **File > Open Folder** and select the folder **04-Time-Series-Graphics**. Open this exact folder, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Check that the **top right** of the window shows R and a version number.
+
+**To run a grey box**, click inside it and press {{< kbd Ctrl-Shift-Enter >}} (Mac: {{< kbd Cmd-Shift-Enter >}}).
+
+```{r}
+library(tidyverse)   # reading, sorting and plotting data
+library(fpp3)        # time series tools
+library(gtsummary)   # neat summary tables
+```
+
+## Step 1: look at the data
+
+**Why?** Every analysis starts with a table and a time plot.
+
+```{r}
+ed <- read_csv("data/ed_visits_monthly.csv") |>
+  mutate(month = yearmonth(month)) |>
+  as_tsibble(index = month, key = hospital)
+
+ed
+```
+
+Each row is one hospital in one month. `visits` is the number of ED visits. `population` is the number of people the hospital serves.
+
+```{r}
+ed |>
+  as_tibble() |>
+  select(hospital, visits, population) |>
+  tbl_summary(
+    by = hospital,
+    label = list(visits ~ "ED visits per month",
+                 population ~ "People served")
+  )
+```
+
+**How to read it:** the first number is the middle month (median). The two numbers in brackets hold the middle half of the months.
+
+Now the time plot.
+
+```{r}
+#| label: fig-time
+#| fig-cap: "Monthly ED visits at two hospitals (simulated)"
+#| fig-alt: "Two lines from 2015 to 2024. Hospital A is higher than Hospital B. Both rise slowly, repeat a yearly wave, and drop in 2020."
+ed |>
+  autoplot(visits) +
+  labs(x = "Month", y = "ED visits per month", colour = NULL)
+```
+
+**What you should see:** Hospital A is always higher. Both lines rise slowly (**trend**), repeat a wave every year (**season**), and drop sharply in April to June 2020.
+
+## Step 2: compare fairly
+
+**Why?** Hospital A serves more people, so of course it has more visits. To compare fairly we use a **rate**: visits for every 1,000 people.
+
+```{r}
+ed <- ed |>
+  mutate(rate = visits / population * 1000)
+
+ed |>
+  as_tibble() |>
+  mutate(year = year(month)) |>
+  filter(year %in% c(2015, 2024)) |>
+  group_by(hospital, year) |>
+  summarise(visits = round(mean(visits)),
+            rate = round(mean(rate), 1))
+```
+
+```{r}
+#| include: false
+# Skip this box. It only fills in numbers on the web page.
+yr <- ed |> as_tibble() |> mutate(y = year(month)) |>
+  summarise(r = mean(rate), .by = c(hospital, y))
+g <- function(h, y) sprintf("%.1f", yr$r[yr$hospital == paste("Hospital", h) & yr$y == y])
+```
+
+```{r}
+#| label: fig-rate
+#| fig-cap: "ED visits for every 1,000 people served (simulated)"
+#| fig-alt: "Two lines of visit rates. The lines are close together and Hospital B is slightly higher most of the time."
+ed |>
+  autoplot(rate) +
+  labs(x = "Month", y = "Visits per 1,000 people", colour = NULL)
+```
+
+**How to read it:** the order has changed. In 2024 Hospital B had `r g("B", 2024)` visits per 1,000 people each month, and Hospital A had `r g("A", 2024)`. Both rates also rose from 2015 (`r g("B", 2015)` and `r g("A", 2015)`).
+
+So the answer to the first question is **yes, it is getting busier**, and it is not only because there are more people.
+
+## Step 3: find the busy months
+
+**Why?** You need to know *when* to add staff. From here we use Hospital A only.
+
+```{r}
+#| label: fig-season
+#| fig-cap: "Seasonal plot: one line for each year"
+#| fig-alt: "Lines for 2015 to 2024 over January to December, high at both ends of the year and low in the middle. 2020 has a deep dip."
+hospital_a <- ed |>
+  filter(hospital == "Hospital A")
+
+hospital_a |>
+  gg_season(visits) +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**What you should see:** most years have the same shape, high at both ends and low in the middle. One line falls far below the others in April to June. That is 2020.
+
+Now one small plot for each month.
+
+```{r}
+#| label: fig-sub
+#| fig-cap: "Subseries plot: one small plot for each month"
+#| fig-alt: "Twelve small plots, one for each month, with a blue line at the average."
+hospital_a |>
+  gg_subseries(visits) +
+  labs(x = "Year", y = "ED visits per month")
+```
+
+**How to read it:** the blue line in each small plot is the average for that month. Compare the blue lines from left to right. The years at the bottom are hard to read, and that is fine.
+
+To get the numbers, make a small table.
+
+```{r}
+monthly <- hospital_a |>
+  as_tibble() |>
+  mutate(name = month(month, label = TRUE)) |>
+  group_by(name) |>
+  summarise(average = round(mean(visits))) |>
+  arrange(desc(average))
+
+monthly
+```
+
+**What you should see:** the busiest months are at the top: `r monthly$name[1]`, `r monthly$name[2]` and `r monthly$name[3]`. The quietest month is `r monthly$name[12]`.
+
+## Step 4: does it remember its past?
+
+**Why?** If this month looks like last month, or like the same month last year, then the past can help us to forecast. We need this tomorrow.
+
+```{r}
+#| label: fig-acf
+#| fig-cap: "ACF of monthly ED visits at Hospital A"
+#| fig-alt: "Bars that are high at lag 1, close to zero at lag 6, and high again at lag 12 and 24."
+hospital_a |>
+  ACF(visits, lag_max = 24) |>
+  autoplot() +
+  labs(x = "Months apart (lag)", y = "Correlation")
+```
+
+**How to read it:**
+
+- Bars outside the **dashed lines** are larger than we expect from chance.
+- **Lag 1** is tall: this month looks like last month.
+- **Lag 12** is tall again: January looks like last January. This is the season.
+
+## Step 5: take the series apart
+
+**Why?** In the time plot, trend, season and unusual months are mixed. STL separates them.
+
+```{r}
+parts <- hospital_a |>
+  model(STL(visits, robust = TRUE)) |>
+  components()
+```
+
+`robust = TRUE` tells R not to let a few strange months disturb the trend and the season.
+
+```{r}
+#| label: fig-stl
+#| fig-cap: "STL decomposition of ED visits at Hospital A"
+#| fig-alt: "Four panels: visits, trend, season_year and remainder. The remainder has a deep dip in 2020."
+#| fig-height: 6
+parts |>
+  autoplot() +
+  labs(x = "Month")
+```
+
+**How to read it, from top to bottom:**
+
+1. **visits**: the original numbers.
+2. **trend**: the slow rise.
+3. **season_year**: the wave that repeats every year.
+4. **remainder**: what is left. It should look like noise. The deep hole is 2020.
+
+The grey bars on the left help you to compare sizes. A **long** grey bar means that part is **small**.
+
+Which months were the most unusual? Sort by the size of the remainder.
+
+```{r}
+unusual <- parts |>
+  as_tibble() |>
+  select(month, visits, trend, season_year, remainder) |>
+  mutate(across(visits:remainder, round)) |>
+  arrange(desc(abs(remainder))) |>
+  slice_head(n = 5)
+
+unusual
+```
+
+**What you should see:** the first three rows are `r format(unusual$month[1], "%B")`, `r format(unusual$month[2], "%B")` and `r format(unusual$month[3], "%B %Y")`. In `r format(unusual$month[1], "%B")` there were about `r format(round(-unusual$remainder[1], -1), big.mark = ",")` fewer visits than trend and season would suggest.
+
+Last, remove the season to see the real change more clearly.
+
+```{r}
+#| label: fig-adjusted
+#| fig-cap: "Visits (grey) and visits with the season removed (blue)"
+#| fig-alt: "Grey line with yearly waves, and a smoother blue line that rises slowly and drops in 2020."
+parts |>
+  as_tsibble() |>
+  autoplot(visits, colour = "grey70") +
+  geom_line(aes(y = season_adjust), colour = "#2780e3") +
+  labs(x = "Month", y = "ED visits per month")
+```
+
+**How to read it:** the blue line is **seasonally adjusted**. Use it when someone asks, "Did visits really go up, or is it just the busy season?"
+
+::: {.callout-tip title="If you finish early: Hospital B" collapse="true"}
+In Step 3, change `"Hospital A"` to `"Hospital B"` and run the boxes again from there. Does it have the same busy months?
+:::
+
+## Your answer to the director
+
+> "Yes, both hospitals are getting busier, even after we allow for population growth. At Hospital A the busiest months are `r monthly$name[1]`, `r monthly$name[2]` and `r monthly$name[3]`. April to June 2020 was very unusual, with far fewer visits than expected."
+
+## Check yourself
+
+- [ ] I can point to the trend, the season and the unusual months in a time plot.
+- [ ] I can say why we used visits per 1,000 people.
+- [ ] I can name the busiest months.
+- [ ] I can say what a tall bar at lag 12 means.
+- [ ] I can say what is in each of the four STL panels.
+
+To save everything as a web page, press {{< kbd Ctrl-Shift-K >}} (Mac: {{< kbd Cmd-Shift-K >}}). This makes a new `hands-on.html`.
+
+## Common errors
+
+| Message | What to do |
+|---------|------------|
+| `could not find function "read_csv"` | Run the first box with the three `library()` lines. |
+| `'data/ed_visits_monthly.csv' does not exist` | Open the folder **04-Time-Series-Graphics** itself with **File > Open Folder**. |
+| `object 'hospital_a' not found` | An earlier box was skipped. Run the boxes from the top. |
+| `object 'rate' not found` | Run the first box in Step 2. |
+| The plot does not appear | Look below the box, or in the **Plots** panel on the right. |
+
+## Key messages
+
+- Plot first, and choose the plot from your question.
+- Use a rate when the groups have different sizes.
+- A tall ACF bar at 12 means a yearly season.
+- Trend + season + what is left = the data. Look for the unusual months in what is left.
+
+## Sources and references
+
+1. Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. Melbourne: OTexts; 2021. Chapters 2 and 3. <https://otexts.com/fpp3/graphics.html>
+2. Cleveland RB, Cleveland WS, McRae JE, Terpenning I. STL: a seasonal-trend decomposition procedure based on loess. *Journal of Official Statistics*. 1990;6(1):3–73.
+
+**Data:** `data/ed_visits_monthly.csv`, simulated for teaching.

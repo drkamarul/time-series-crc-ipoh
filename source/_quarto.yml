@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - programme.qmd
+    - setup.qmd
+    - downloads.qmd
+    - help.qmd
+    - sessions/*.qmd
+  resources:
+    - materials/**
+    - downloads/**
+    - images/**
+
+website:
+  title: "Time Series Workshop, Ipoh"
+  description: "Basic Time Series Analysis Workshop, Clinical Research Centre, Hospital Raja Permaisuri Bainun, Ipoh, 11 and 12 January 2027."
+  favicon: images/favicon.svg
+  image: images/ed-visits.png
+  page-navigation: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: images/logousm.png
+    logo-alt: "Universiti Sains Malaysia"
+    title: "Time Series Workshop, Ipoh"
+    background: "#ffffff"
+    foreground: "#2f3437"
+    collapse-below: lg
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Programme"
+        href: programme.qmd
+      - text: "Set up your laptop"
+        href: setup.qmd
+      - text: "Sessions"
+        menu:
+          - text: "1. Introduction"
+            href: sessions/1-introduction.qmd
+          - text: "2. R and Positron"
+            href: sessions/2-r-and-positron.qmd
+          - text: "3. Graphics and decomposition"
+            href: sessions/3-graphics-and-decomposition.qmd
+          - text: "4. Exponential smoothing"
+            href: sessions/4-exponential-smoothing.qmd
+          - text: "5. ARMA and ARIMA"
+            href: sessions/5-arima.qmd
+          - text: "6. Time series regression"
+            href: sessions/6-regression.qmd
+      - text: "Downloads"
+        href: downloads.qmd
+      - text: "Help"
+        href: help.qmd
+  page-footer:
+    left: "Prof. Dr. Kamarul Imran Musa, School of Medical Sciences, Universiti Sains Malaysia"
+    right: "All data on this site are simulated. No real patients."
+
+format:
+  html:
+    theme: [cosmo, site.scss]
+    highlight-style: github
+    toc: true
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    link-external-icon: false

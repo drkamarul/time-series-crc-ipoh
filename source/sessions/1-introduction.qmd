@@ -1,0 +1,51 @@
+---
+title: "1. Introduction to time series and forecasting"
+subtitle: "The ideas first. No code and no equations"
+---
+
+::: {.slot}
+**Monday 11 January, 8:30 to 10:30 AM.** Lecture with discussion, 39 slides.
+:::
+
+::: {.actions}
+[Open the slides](../materials/01-Intro-to-Timeseries-Forecasting/slides.html){.btn .btn-primary target="_blank"}
+:::
+
+The slides are about 9 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone.
+
+## By the end of this session you can
+
+1. Say what a **time series** is, and why it needs its own methods
+2. Name its parts: **trend**, **season**, **cycle** and **noise**
+3. Explain in plain words what **exponential smoothing**, **ARIMA** and **regression** do
+4. Read a **forecast with its range**, and ask good questions about it
+
+## Think about your own forecast
+
+Try to answer these for one health problem in your own work:
+
+1. **Outcome:** what exactly will you forecast?
+2. **User and decision:** who will use it, and for what?
+3. **Horizon:** how far ahead?
+4. **Data:** where do they come from, how often, and are there gaps?
+5. **Drivers:** what else might help, such as rainfall or temperature?
+6. **Benchmark:** which simple forecast must it beat?
+
+## Key messages
+
+- Time series data remember their past. Look at them and take them apart before you model them.
+- Ignoring that memory makes us too confident, so we use time series methods.
+- A forecast is a best guess **plus** its uncertainty.
+- Judge a forecast against a simple benchmark, and explain it clearly before it is urgent.
+
+## Read more
+
+- Zeger SL, Irizarry R, Peng RD. On time series analysis of public health and biomedical data. *Annual Review of Public Health*. 2006;27:57–79. <https://doi.org/10.1146/annurev.publhealth.26.021304.144517>
+- Soyiri IN, Reidpath DD. An overview of health forecasting. *Environmental Health and Preventive Medicine*. 2013;18:1–9. <https://doi.org/10.1007/s12199-012-0294-6>
+- Lutz CS, Huynh MP, Schroeder M, et al. Applying infectious disease forecasting to public health: a path forward using influenza forecasting examples. *BMC Public Health*. 2019;19:1659. <https://doi.org/10.1186/s12889-019-7966-8>
+
+The last slide has the full list of references.
+
+::: {.actions}
+[Next, session 2: R, Positron, tidyverse and fpp3](2-r-and-positron.qmd){.btn .btn-outline-secondary}
+:::

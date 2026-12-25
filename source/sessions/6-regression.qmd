@@ -1,0 +1,54 @@
+---
+title: "6. Time series regression"
+subtitle: "Does bad air bring more patients? A lecture with a live demo in R"
+---
+
+::: {.slot}
+**Tuesday 12 January, 2:00 to 4:00 PM.** Lecture with a live demo, 31 slides.
+:::
+
+::: {.actions}
+[Open the slides](../materials/08-time-series-regression/slides.html){.btn .btn-primary target="_blank"}
+[Open the demo](../materials/08-time-series-regression/demo.html){.btn .btn-primary target="_blank"}
+[Download this session's folder (ZIP)](../downloads/08-time-series-regression.zip){.btn .btn-outline-primary download="08-time-series-regression.zip"}
+:::
+
+The slides are about 9 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone.
+
+## By the end of this session you can
+
+1. Say when we need **regression** instead of exponential smoothing or ARIMA
+2. Read a regression result for a time series **in plain words**
+3. Spot four traps: **shared trend**, **delay**, **confounding** and **leftover memory**
+4. Say what a **GAM** adds when the relationship is not a straight line
+
+## Repeat the demo at home
+
+The speaker runs the demo in class, so you can watch and ask questions. To run it yourself later:
+
+1. The demo needs two more packages. Paste this into the Positron Console once:
+
+   ```r
+   install.packages(c("broom.helpers", "mgcv"))
+   ```
+
+2. Choose **File > Open Folder** and pick `08-time-series-regression`.
+3. Click **demo.qmd**, then run the grey boxes from the top.
+
+## Key messages
+
+- Put trend and season in first, then look at the predictor.
+- Think about delay and confounders, and check the leftovers.
+- If the plot bends, think GAM.
+- Finish with one plain sentence and an interval.
+
+## Read more
+
+- Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. OTexts; 2021. Chapters 7 and 10. <https://otexts.com/fpp3/regression.html>
+- Bhaskaran K, Gasparrini A, Hajat S, et al. Time series regression studies in environmental epidemiology. *Int J Epidemiol*. 2013;42:1187–95. <https://doi.org/10.1093/ije/dyt092>
+
+The last slide has the full list of references.
+
+::: {.actions}
+[Session 5: ARMA and ARIMA](5-arima.qmd){.btn .btn-outline-secondary}
+:::

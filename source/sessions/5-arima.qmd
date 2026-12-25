@@ -1,0 +1,53 @@
+---
+title: "5. ARMA and ARIMA"
+subtitle: "Forecasting with a series that remembers its past"
+---
+
+::: {.slot}
+**Tuesday 12 January, 11:00 AM to 1:00 PM.** Lecture, 12 slides, then 60 minutes hands-on.
+:::
+
+::: {.actions}
+[Open the slides](../materials/07-ARMA-ARIMA/slides.html){.btn .btn-primary target="_blank"}
+[Open the hands-on steps](../materials/07-ARMA-ARIMA/hands-on.html){.btn .btn-primary target="_blank"}
+[Download this session's folder (ZIP)](../downloads/07-ARMA-ARIMA.zip){.btn .btn-outline-primary download="07-ARMA-ARIMA.zip"}
+:::
+
+The slides are about 7 MB, so open them on Wi-Fi if you can. Move with the arrow keys, or swipe on a phone.
+
+## By the end of this session you can
+
+1. Explain **AR**, **I** and **MA** in plain words
+2. Say why we make a series **steady** before we model it
+3. Read a name such as **ARIMA(1,0,0)(2,1,0)[12]**
+4. Check the **leftovers**, and compare ARIMA with exponential smoothing
+
+## The hands-on hour
+
+The director of Hospital A liked your forecast from the last session, and asks: *Would another method give the same answer?*
+
+1. In Positron, choose **File > Open Folder** and pick `07-ARMA-ARIMA`. It is inside the `time-series` folder. Open this exact folder, or R will not find the data.
+2. In the list of files on the left, click **hands-on.qmd**.
+3. Open the hands-on steps in your web browser with the button above, and keep them beside Positron.
+4. Click inside each grey box and press **Ctrl + Shift + Enter** (Mac: **Cmd + Shift + Enter**). Check that your result matches the page.
+
+The code is complete, so you don't have to write any. If something goes wrong, look at the [help page](../help.qmd).
+
+## Key messages
+
+- Make the series steady first. R does this inside `ARIMA()`.
+- The name is a list of ingredients: AR, I, MA, then the same again for the season.
+- Always check the leftovers.
+- Try ARIMA **and** exponential smoothing, and test both.
+
+## Read more
+
+- Hyndman RJ, Athanasopoulos G. *Forecasting: Principles and Practice*. 3rd ed. OTexts; 2021. Chapter 9. <https://otexts.com/fpp3/arima.html>
+- Schaffer AL, Dobbins TA, Pearson SA. Interrupted time series analysis using autoregressive integrated moving average (ARIMA) models. *BMC Medical Research Methodology*. 2021;21:58. <https://doi.org/10.1186/s12874-021-01235-8>
+
+The last slide has the full list of references.
+
+::: {.actions}
+[Session 4: Exponential smoothing](4-exponential-smoothing.qmd){.btn .btn-outline-secondary}
+[Next, session 6: Time series regression](6-regression.qmd){.btn .btn-outline-secondary}
+:::
